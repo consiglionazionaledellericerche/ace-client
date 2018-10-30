@@ -1,0 +1,49 @@
+package it.cnr.si.repository.anagrafica;
+
+import feign.*;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
+import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
+
+import java.util.List;
+import java.util.Map;
+
+@Headers({"Content-Type: application/json"})
+public interface Ace {
+
+    @RequestLine("GET /ace/v1/persona/{id}")
+    PersonaWebDto personaById(@Param("id") int id);
+
+    @RequestLine("GET /ace/v1/persona/{username}")
+    PersonaWebDto personaByUsername(@Param("username") String username);
+
+    @RequestLine("GET /ace/v1/persona")
+    PageDto<PersonaWebDto> getPersone(@QueryMap Map<String, ?> query);
+
+    @RequestLine("GET /ace/v1/persona/find")
+    List<PersonaWebDto> find(@QueryMap Map<String, ?> query);
+
+    @RequestLine("POST /ace/v1/persona/create")
+    PersonaWebDto savePersona(PersonaDto personaDto);
+
+    @RequestLine("PUT /ace/v1/persona/update")
+    PersonaWebDto updatePersona(PersonaDto personaDto);
+
+    @RequestLine("DELETE /ace/v1/persona/delete/{id}")
+    Response deletePersona(@Param("id") int id);
+
+    @RequestLine("GET /ace/v1/personaentitaorganizzativa/{id}")
+    PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(@Param("id") int id);
+
+    @RequestLine("POST /ace/v1/personaentitaorganizzativa/create")
+    PersonaEntitaOrganizzativaWebDto savePersonaEntitaOrganizzativa(
+            PersonaEntitaOrganizzativaDto personaDto);
+
+    @RequestLine("PUT /ace/v1/personaentitaorganizzativa/update")
+    PersonaEntitaOrganizzativaWebDto updatePersonaEntitaOrganizzativa(
+            PersonaEntitaOrganizzativaDto personaDto);
+
+
+}
