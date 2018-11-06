@@ -46,7 +46,7 @@ public interface Ace {
     PersonaEntitaOrganizzativaWebDto updatePersonaEntitaOrganizzativa(
             PersonaEntitaOrganizzativaDto personaDto);
 
-    @RequestLine("GET /v1/ruolo/ruoliattivi/{username}")
+    @RequestLine("GET /ace/v1/ruolo/ruoliattivi/{username}")
     List<RuoloWebDto> ruoliAttivi(@Param("username")String username);
 
 }
