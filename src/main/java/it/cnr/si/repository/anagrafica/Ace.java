@@ -4,6 +4,7 @@ import feign.*;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 
@@ -45,5 +46,7 @@ public interface Ace {
     PersonaEntitaOrganizzativaWebDto updatePersonaEntitaOrganizzativa(
             PersonaEntitaOrganizzativaDto personaDto);
 
+    @RequestLine("GET //v1/ruolo/ruoliattivi/{username}")
+    List<RuoloWebDto> ruoliAttivi(@Param("username")String username);
 
 }

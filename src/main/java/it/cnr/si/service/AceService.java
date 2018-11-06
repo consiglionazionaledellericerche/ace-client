@@ -10,8 +10,7 @@ import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
+import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
@@ -87,6 +86,10 @@ public class AceService {
 
     public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
         return getAce().personaEntitaOrganizzativaById(id);
+    }
+
+    public List<RuoloWebDto> ruoliAttivi(String username) {
+        return getAce().ruoliAttivi(username);
     }
 
 }
