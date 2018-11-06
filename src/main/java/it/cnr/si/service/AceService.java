@@ -7,7 +7,11 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
+import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
+import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
@@ -17,7 +21,9 @@ import org.springframework.web.context.WebApplicationContext;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 @Service
 @Scope(value = WebApplicationContext.SCOPE_SESSION, proxyMode = ScopedProxyMode.TARGET_CLASS)
@@ -58,8 +64,29 @@ public class AceService {
         }
         return ace;
     }
+
     public PersonaWebDto getPersonaByUsername(String username) {
         return getAce().personaByUsername(username);
+    }
+
+    public PersonaWebDto personaById(int id) {
+        return getAce().personaById(id);
+    }
+
+    public PersonaWebDto personaByUsername(String username) {
+        return getAce().personaByUsername(username);
+    }
+
+    public PageDto<PersonaWebDto> getPersone(Map<String, ?> query) {
+        return getAce().getPersone(query);
+    }
+
+    public List<PersonaWebDto> find(Map<String, ?> query) {
+        return getAce().find(query);
+    }
+
+    public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
+        return getAce().personaEntitaOrganizzativaById(id);
     }
 
 }
