@@ -7,17 +7,13 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
-import it.cnr.si.service.dto.anagrafica.AceJwt;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Scope;
-import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Service;
-import org.springframework.web.context.WebApplicationContext;
 
 import javax.annotation.PostConstruct;
 import java.time.ZoneId;
@@ -49,21 +45,21 @@ public class AceService {
     public void init() {
 
         DateTimeFormatter formatter = DateTimeFormatter
-            .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
-            .withZone(ZoneId.of("Europe/Rome"));
+                .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
+                .withZone(ZoneId.of("Europe/Rome"));
 
         GsonJava8TypeAdapterFactory typeAdapterFactory = new GsonJava8TypeAdapterFactory()
-            .setInstantFormatter(formatter);
+                .setInstantFormatter(formatter);
 
         gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
         token = authService.getAccessToken(username, password, false);
 
         ace = Feign.builder()
-            .requestInterceptor(new TokenRequestInterceptor(token))
-            .decoder(new GsonDecoder(gsonParser))
-            .encoder(new GsonEncoder(gsonParser))
-            .target(Ace.class, baseUrl);
+                .requestInterceptor(new TokenRequestInterceptor(token))
+                .decoder(new GsonDecoder(gsonParser))
+                .encoder(new GsonEncoder(gsonParser))
+                .target(Ace.class, baseUrl);
 
     }
 

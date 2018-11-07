@@ -2,11 +2,7 @@ package it.cnr.si.repository.anagrafica;
 
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
-import it.cnr.si.service.AuthService;
-import it.cnr.si.service.dto.anagrafica.AceJwt;
-import org.springframework.stereotype.Component;
 
-@Component
 public class TokenRequestInterceptor implements RequestInterceptor {
 
     private String token;
