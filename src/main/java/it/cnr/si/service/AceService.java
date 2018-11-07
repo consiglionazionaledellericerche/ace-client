@@ -7,6 +7,7 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
+import it.cnr.si.service.dto.anagrafica.AceJwt;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
@@ -18,6 +19,7 @@ import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.WebApplicationContext;
 
+import javax.annotation.PostConstruct;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -25,12 +27,17 @@ import java.util.Locale;
 import java.util.Map;
 
 @Service
-@Scope(value = WebApplicationContext.SCOPE_SESSION, proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class AceService {
 
     @Value("${ace.url}")
     private String baseUrl;
+    @Value("${ace.username}")
+    private String username;
+    @Value("${ace.password}")
+    private String password;
+
     private AuthService authService;
+    private String token;
     private Gson gsonParser;
     private Ace ace;
 
@@ -38,6 +45,7 @@ public class AceService {
         this.authService = authService;
     }
 
+    @PostConstruct
     public void init() {
 
         DateTimeFormatter formatter = DateTimeFormatter
@@ -49,8 +57,10 @@ public class AceService {
 
         gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
+        token = authService.getAccessToken(username, password, false);
+
         ace = Feign.builder()
-            .requestInterceptor(new TokenRequestInterceptor(authService))
+            .requestInterceptor(new TokenRequestInterceptor(token))
             .decoder(new GsonDecoder(gsonParser))
             .encoder(new GsonEncoder(gsonParser))
             .target(Ace.class, baseUrl);

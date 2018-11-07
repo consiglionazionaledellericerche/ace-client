@@ -3,19 +3,20 @@ package it.cnr.si.repository.anagrafica;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import it.cnr.si.service.AuthService;
+import it.cnr.si.service.dto.anagrafica.AceJwt;
 import org.springframework.stereotype.Component;
 
 @Component
 public class TokenRequestInterceptor implements RequestInterceptor {
 
-    private AuthService authService;
+    private String token;
 
-    public TokenRequestInterceptor(AuthService authService) {
-        this.authService = authService;
+    public TokenRequestInterceptor(String token) {
+        this.token = token;
     }
 
     @Override
     public void apply(RequestTemplate requestTemplate) {
-        requestTemplate.header("Authorization", "Bearer " + authService.getAccessToken());
+        requestTemplate.header("Authorization", "Bearer " + token);
     }
 }
