@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
-import java.util.Date;
 
 @Service
 public class AuthService {
@@ -18,10 +17,6 @@ public class AuthService {
     @Value("${ace.url}")
     private String baseUrl;
     private AuthJWT authJWT;
-    private AceJwt token;
-    private Date bestbefore;
-
-    private static final int SEC = 1000;
 
     @PostConstruct
     public void init() {
@@ -32,16 +27,7 @@ public class AuthService {
     }
 
     public AceJwt getToken(String username, String password) {
-        token = authJWT.getToken(username, password);
-        bestbefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
-        return token;
-    }
-
-    public String getAccessToken() {
-        if(isExpired()) {
-            token = authJWT.getRefreshedToken(token.getRefresh_token());
-        }
-        return token.getAccess_token();
+        return authJWT.getToken(username, password);
     }
 
     public String getAccessToken(String username, String password, boolean rememberMe) {
@@ -52,7 +38,4 @@ public class AuthService {
         return authJWT.getRefreshedToken(refreshToken);
     }
 
-    private boolean isExpired() {
-        return bestbefore.before(new Date());
-    }
 }

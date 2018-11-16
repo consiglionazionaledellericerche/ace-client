@@ -33,7 +33,6 @@ public class AceService {
     private String password;
 
     private AuthService authService;
-    private String token;
     private Gson gsonParser;
     private Ace ace;
 
@@ -53,10 +52,9 @@ public class AceService {
 
         gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
-        token = authService.getAccessToken(username, password, false);
 
         ace = Feign.builder()
-                .requestInterceptor(new TokenRequestInterceptor(token))
+                .requestInterceptor(new TokenRequestInterceptor(authService, username, password))
                 .decoder(new GsonDecoder(gsonParser))
                 .encoder(new GsonEncoder(gsonParser))
                 .target(Ace.class, baseUrl);
