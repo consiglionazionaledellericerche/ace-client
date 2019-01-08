@@ -8,6 +8,7 @@ import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
@@ -16,8 +17,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
+import java.text.SimpleDateFormat;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -94,6 +97,11 @@ public class AceService {
 
     public List<RuoloWebDto> ruoliAttivi(String username) {
         return getAce().ruoliAttivi(username);
+    }
+
+    public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
+        String stringDate = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+        return getAce().listaIstitutiAttivi(stringDate);
     }
 
 }

@@ -9,6 +9,7 @@ import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -50,7 +51,7 @@ public interface Ace {
     @RequestLine("GET /ace/v1/ruolo/ruoliattivi/{username}")
     List<RuoloWebDto> ruoliAttivi(@Param("username")String username);
 
-    @RequestLine("GET /ace/v1/entitaorganizzativa")
-    List<EntitaOrganizzativaWebDto> entitaOrganizzative();
+    @RequestLine("GET /ace/v1/entitaorganizzativa?data={data}&tipo=1")
+    List<EntitaOrganizzativaWebDto> listaIstitutiAttivi(@Param("data")String data);
 
 }
