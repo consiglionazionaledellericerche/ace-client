@@ -101,7 +101,7 @@ public class AceService {
 
     public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
         String stringDate = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        return getAce().listaIstitutiAttivi(stringDate);
+        return getAce().listaIstitutiAttivi(stringDate).getItems();
     }
 
 }
