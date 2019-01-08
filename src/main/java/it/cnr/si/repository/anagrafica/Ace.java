@@ -1,6 +1,7 @@
 package it.cnr.si.repository.anagrafica;
 
 import feign.*;
+import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
@@ -48,5 +49,8 @@ public interface Ace {
 
     @RequestLine("GET /ace/v1/ruolo/ruoliattivi/{username}")
     List<RuoloWebDto> ruoliAttivi(@Param("username")String username);
+
+    @RequestLine("GET /ace/v1/entitaorganizzativa")
+    List<EntitaOrganizzativaWebDto> entitaOrganizzative();
 
 }
