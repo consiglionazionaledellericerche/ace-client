@@ -52,6 +52,6 @@ public interface Ace {
     List<RuoloWebDto> ruoliAttivi(@Param("username")String username);
 
     @RequestLine("GET /ace/v1/entitaorganizzativa?data={data}&tipo=1")
-    List<EntitaOrganizzativaWebDto> listaIstitutiAttivi(@Param("data")String data);
+    PageDto<EntitaOrganizzativaWebDto> listaIstitutiAttivi(@Param("data")String data);
 
 }
