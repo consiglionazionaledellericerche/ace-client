@@ -96,7 +96,7 @@ public class AceService {
     }
 
     public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
-        return getAce().findIstitutiByTerm(term).getItems();
+        return ace.findIstitutiByTerm(term).getItems();
     }
 
 }
