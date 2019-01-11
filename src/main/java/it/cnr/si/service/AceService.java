@@ -104,4 +104,8 @@ public class AceService {
         return getAce().listaIstitutiAttivi(stringDate).getItems();
     }
 
+    public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
+        return getAce().findIstitutiByTerm(term).getItems();
+    }
+
 }

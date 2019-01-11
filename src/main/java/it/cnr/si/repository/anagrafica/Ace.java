@@ -54,4 +54,6 @@ public interface Ace {
     @RequestLine("GET /ace/v1/entitaorganizzativa?data={data}&tipo=1")
     PageDto<EntitaOrganizzativaWebDto> listaIstitutiAttivi(@Param("data")String data);
 
+    @RequestLine("GET api/ace/v1/entitaorganizzativa?term={term}&tipo=1")
+    PageDto<EntitaOrganizzativaWebDto> findIstitutiByTerm(@Param("term") String term);
 }
