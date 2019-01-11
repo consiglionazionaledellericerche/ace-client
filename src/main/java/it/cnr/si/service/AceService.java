@@ -36,7 +36,6 @@ public class AceService {
     private String password;
 
     private AuthService authService;
-    private Gson gsonParser;
     private Ace ace;
 
     public AceService(AuthService authService) {
@@ -53,8 +52,7 @@ public class AceService {
         GsonJava8TypeAdapterFactory typeAdapterFactory = new GsonJava8TypeAdapterFactory()
                 .setInstantFormatter(formatter);
 
-        gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
-
+        Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
         ace = Feign.builder()
                 .requestInterceptor(new TokenRequestInterceptor(authService, username, password))
@@ -64,44 +62,37 @@ public class AceService {
 
     }
 
-    private Ace getAce() {
-        if(ace==null) {
-            init();
-        }
-        return ace;
-    }
-
     public PersonaWebDto getPersonaByUsername(String username) {
-        return getAce().personaByUsername(username);
+        return ace.personaByUsername(username);
     }
 
     public PersonaWebDto personaById(int id) {
-        return getAce().personaById(id);
+        return ace.personaById(id);
     }
 
     public PersonaWebDto personaByUsername(String username) {
-        return getAce().personaByUsername(username);
+        return ace.personaByUsername(username);
     }
 
     public PageDto<PersonaWebDto> getPersone(Map<String, ?> query) {
-        return getAce().getPersone(query);
+        return ace.getPersone(query);
     }
 
     public List<PersonaWebDto> find(Map<String, ?> query) {
-        return getAce().find(query);
+        return ace.find(query);
     }
 
     public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
-        return getAce().personaEntitaOrganizzativaById(id);
+        return ace.personaEntitaOrganizzativaById(id);
     }
 
     public List<RuoloWebDto> ruoliAttivi(String username) {
-        return getAce().ruoliAttivi(username);
+        return ace.ruoliAttivi(username);
     }
 
     public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
         String stringDate = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        return getAce().listaIstitutiAttivi(stringDate).getItems();
+        return ace.listaIstitutiAttivi(stringDate).getItems();
     }
 
 }

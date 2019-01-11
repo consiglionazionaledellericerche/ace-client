@@ -9,7 +9,6 @@ import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
