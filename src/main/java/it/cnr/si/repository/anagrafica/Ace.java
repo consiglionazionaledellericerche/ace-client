@@ -1,14 +1,12 @@
 package it.cnr.si.repository.anagrafica;
 
 import feign.*;
-import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -53,6 +51,22 @@ public interface Ace {
     @RequestLine("GET /ace/v1/entitaorganizzativa?data={data}&tipo=1")
     PageDto<EntitaOrganizzativaWebDto> listaIstitutiAttivi(@Param("data")String data);
 
-    @RequestLine("GET api/ace/v1/entitaorganizzativa?term={term}&tipo=1")
+    @RequestLine("GET /ace/v1/entitaorganizzativa?term={term}&tipo=1")
     PageDto<EntitaOrganizzativaWebDto> findIstitutiByTerm(@Param("term") String term);
+
+    @RequestLine("GET /ace/v1/entitaorganizzativa?term={term}")
+    RisultatoRicercaWebDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(@Param("term") String term);
+
+    @RequestLine("GET /ace/v1/ruoloutente/persona/{persona}")
+    ArrayList<RuoloUtenteWebDto> ruoloUtente(@Param("persona") String persona);
+
+    @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
+    ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);
+
+    @RequestLine("GET /ace/v1/ruolo/{sigla}")
+    RuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
+
+    @RequestLine("GET /ace/v1/entitaorganizzativa/{id}")
+    EntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
+
 }

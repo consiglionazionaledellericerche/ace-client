@@ -3,15 +3,13 @@ package it.cnr.si.service;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import feign.Feign;
+import feign.Param;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
-import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.*;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -20,10 +18,7 @@ import javax.annotation.PostConstruct;
 import java.text.SimpleDateFormat;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class AceService {
@@ -98,5 +93,26 @@ public class AceService {
     public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
         return ace.findIstitutiByTerm(term).getItems();
     }
+
+    public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
+        return ace.utentiInRuoloEo(idRuolo, idEo);
+    }
+
+    public ArrayList<RuoloUtenteWebDto> ruoloUtente(String persona) {
+        return ace.ruoloUtente(persona);
+    }
+
+    public RuoloWebDto getRuoloBySigla(String sigla) {
+        return ace.ruoloBySigla(sigla);
+    }
+
+    public EntitaOrganizzativaWebDto entitaOrganizzativaById(int id) {
+        return ace.entitaOrganizzativaById(id);
+    }
+
+    public RisultatoRicercaWebDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(String term) {
+        return ace.entitaOrganizzativaFind(term);
+    }
+
 
 }
