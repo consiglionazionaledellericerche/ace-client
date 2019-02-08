@@ -122,7 +122,6 @@ public class getGerarchiaIstitutiTest {
 
 
     @Test
-    @Ignore // TODO
     public void testGetGerarachiaIstituti() {
 
         List<NodeDto> istituti = aceService.getGerarchiaIstituti();
