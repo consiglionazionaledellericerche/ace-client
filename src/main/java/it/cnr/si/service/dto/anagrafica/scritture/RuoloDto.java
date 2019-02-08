@@ -1,50 +1,14 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
-public class RuoloDto {
+import it.cnr.si.service.dto.anagrafica.common.RuoloCommonDto;
+import lombok.Getter;
+import lombok.Setter;
 
-    private Integer id;
-    public String descr;
-    public String sigla;
-    public Integer[] contesti;
-    public Integer[] tipiEntitaOrganizzativa;
+@Getter
+@Setter
+public class RuoloDto extends RuoloCommonDto {
 
-    public Integer getId() {
-        return id;
-    }
+  private Integer[] contesti = {};
+  private Integer[] tipiEntitaOrganizzativa = {};
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getDescr() {
-        return descr;
-    }
-
-    public void setDescr(String descr) {
-        this.descr = descr;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public Integer[] getContesti() {
-        return contesti;
-    }
-
-    public void setContesti(Integer[] contesti) {
-        this.contesti = contesti;
-    }
-
-    public Integer[] getTipiEntitaOrganizzativa() {
-        return tipiEntitaOrganizzativa;
-    }
-
-    public void setTipiEntitaOrganizzativa(Integer[] tipiEntitaOrganizzativa) {
-        this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
-    }
 }

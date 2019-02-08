@@ -1,52 +1,21 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
+import it.cnr.si.service.dto.anagrafica.base.MutableDto;
 import it.cnr.si.service.dto.anagrafica.enums.CategoriaGerarchia;
+import lombok.Getter;
+import lombok.Setter;
 
-public class TipoGerarchiaDto {
+@Getter
+@Setter
+public class TipoGerarchiaDto extends MutableDto {
 
-    private Integer id;
-    public String descr;
-    public String sigla;
-    private CategoriaGerarchia categoria;
-    private Integer[] tipiEntitaOrganizzativa;
+  private String descr;
+  private String sigla;
+  private CategoriaGerarchia categoria;
+  private Integer[] tipiEntitaOrganizzativa = {};
+  /**
+   * indica il numero di rami gerarchia che utilizzano questo tipo.
+   */
+  private Integer utilizzo;
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getDescr() {
-        return descr;
-    }
-
-    public void setDescr(String descr) {
-        this.descr = descr;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public CategoriaGerarchia getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(CategoriaGerarchia categoria) {
-        this.categoria = categoria;
-    }
-
-    public Integer[] getTipiEntitaOrganizzativa() {
-        return tipiEntitaOrganizzativa;
-    }
-
-    public void setTipiEntitaOrganizzativa(Integer[] tipiEntitaOrganizzativa) {
-        this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
-    }
 }

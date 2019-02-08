@@ -1,32 +1,14 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
-public class TipoEntitaLocaleDto {
+import it.cnr.si.service.dto.anagrafica.base.MutableDto;
+import lombok.Getter;
+import lombok.Setter;
 
-    private Integer id;
-    public String descr;
-    public String sigla;
+@Getter
+@Setter
+public class TipoEntitaLocaleDto extends MutableDto {
 
-    public Integer getId() {
-        return id;
-    }
+  private String descr;
+  private String sigla;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getDescr() {
-        return descr;
-    }
-
-    public void setDescr(String descr) {
-        this.descr = descr;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
 }

@@ -1,32 +1,14 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
-public class ContestoDto {
+import it.cnr.si.service.dto.anagrafica.base.MutableDto;
+import lombok.Getter;
+import lombok.Setter;
 
-    private Integer id;
-    private String descr;
-    private String sigla;
+@Getter
+@Setter
+public class ContestoDto extends MutableDto {
 
-    public Integer getId() {
-        return id;
-    }
+  private String descr;
+  private String sigla;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getDescr() {
-        return descr;
-    }
-
-    public void setDescr(String descr) {
-        this.descr = descr;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
 }

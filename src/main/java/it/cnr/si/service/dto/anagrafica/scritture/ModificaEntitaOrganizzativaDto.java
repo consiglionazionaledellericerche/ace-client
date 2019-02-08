@@ -1,77 +1,26 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
-public class ModificaEntitaOrganizzativaDto {
+import it.cnr.si.service.dto.anagrafica.base.BaseDto;
+import it.cnr.si.service.dto.anagrafica.enums.Carattere;
+import lombok.Getter;
+import lombok.Setter;
 
-    private Integer id;
-    private String denominazione;
-    private String denominazionebreve;
-    private String sigla;
-    private String idnsip;
-    private String cdsuo;
-    private String carattere;
-    private Integer tipo;
+@Getter
+@Setter
+public class ModificaEntitaOrganizzativaDto extends BaseDto {
 
-    public Integer getId() {
-        return id;
-    }
+  private String denominazione;
+  private String denominazioneBreve;
+  private String sigla;
+  private String idnsip;
+  private String cdsuo;
+  private Carattere carattere;
+  private Integer tipo;
+  private Integer entitaLocale;
+  private String email;
+  private String pec;
+  private String sitoweb;
+  private String telefono;
+  private String fax;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getDenominazione() {
-        return denominazione;
-    }
-
-    public void setDenominazione(String denominazione) {
-        this.denominazione = denominazione;
-    }
-
-    public String getDenominazionebreve() {
-        return denominazionebreve;
-    }
-
-    public void setDenominazionebreve(String denominazionebreve) {
-        this.denominazionebreve = denominazionebreve;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public String getIdnsip() {
-        return idnsip;
-    }
-
-    public void setIdnsip(String idnsip) {
-        this.idnsip = idnsip;
-    }
-
-    public String getCdsuo() {
-        return cdsuo;
-    }
-
-    public void setCdsuo(String cdsuo) {
-        this.cdsuo = cdsuo;
-    }
-
-    public String getCarattere() {
-        return carattere;
-    }
-
-    public void setCarattere(String carattere) {
-        this.carattere = carattere;
-    }
-
-    public Integer getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(Integer tipo) {
-        this.tipo = tipo;
-    }
 }

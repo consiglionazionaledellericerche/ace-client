@@ -1,5 +1,7 @@
 package it.cnr.si.service.dto.anagrafica.enums;
 
+
+// Todo: 07/02/19 Martin Sarebbe buono averci effettivamente i valori interi
 public enum TipoContratto {
 
   TEMPO_INDETERMINATO, // 1

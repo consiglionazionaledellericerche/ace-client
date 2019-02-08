@@ -3,13 +3,14 @@ package it.cnr.si.service;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import feign.Feign;
-import feign.Param;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
+import it.cnr.si.service.dto.anagrafica.base.NodeDto;
+import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
-import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.*;
+import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ import java.text.SimpleDateFormat;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class AceService {
@@ -114,5 +116,27 @@ public class AceService {
         return ace.entitaOrganizzativaFind(term);
     }
 
+    public List<NodeDto> getGerarchiaIstituti() {
+
+        final int tipoGerarchiaScientifica = 1;
+        Map<String, Object> queryParams = new HashMap<>();
+        queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+
+        // Recupero di tutta la gerarchia
+        val roots = ace.getGerarchia(queryParams);
+        List<NodeDto> istituti = new ArrayList<>();
+
+        final int idIstituto = 1;
+
+        // filtro della gerarchia in modo da avere solo gli istituti
+        roots.forEach(root -> {
+            val institutes = TreeExplorer.traverse(root)
+                    .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getId().equals(idIstituto))
+                    .collect(Collectors.toList());
+            istituti.addAll(institutes);
+        });
+
+        return istituti;
+    }
 
 }

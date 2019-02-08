@@ -1,49 +1,12 @@
 package it.cnr.si.service.dto.anagrafica.letture;
 
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import it.cnr.si.service.dto.anagrafica.enums.GrantPermission;
+import it.cnr.si.service.dto.anagrafica.scritture.ContestoDto;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.Set;
+@Getter
+@Setter
+public class ContestoWebDto extends ContestoDto {
 
-public class ContestoWebDto {
-
-    private Integer id;
-
-    @JsonSerialize(include = JsonSerialize.Inclusion.NON_EMPTY)
-    private Set<GrantPermission> permissions = new HashSet();
-    private String descr;
-    private String sigla;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public Set<GrantPermission> getPermissions() {
-        return permissions;
-    }
-
-    public void setPermissions(Set<GrantPermission> permissions) {
-        this.permissions = permissions;
-    }
-
-    public String getDescr() {
-        return descr;
-    }
-
-    public void setDescr(String descr) {
-        this.descr = descr;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
+  private Integer[] ruoli = {};
 }

@@ -1,8 +1,9 @@
 package it.cnr.si.repository.anagrafica;
 
 import feign.*;
-import it.cnr.si.service.dto.anagrafica.letture.*;
+import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 
@@ -68,5 +69,14 @@ public interface Ace {
 
     @RequestLine("GET /ace/v1/entitaorganizzativa/{id}")
     EntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
+
+    /**
+     * Restituisce l'intero albero di una gerachia alla data richiesta.
+     *
+     * @param query tipo: int; dateRif: LocalDate;
+     * @return L'albero della gerarchia richiesta.
+     */
+    @RequestLine("GET /ace/v1/gerarchia/tree")
+    List<NodeDto> getGerarchia(@QueryMap Map<String, ?> query);
 
 }
