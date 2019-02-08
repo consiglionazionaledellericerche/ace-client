@@ -6,6 +6,7 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.slf4j.Logger;
@@ -113,13 +114,16 @@ public class getGerarchiaIstitutiTest {
 
     }
 
-
     @Test
-    public void testGetGerarachiaIstituti() {
-
-
+    public void getPersona() {
         PersonaWebDto personaWebDto = aceService.personaByUsername("marcinireneusz.trycz");
         assertEquals(new Integer(15502), personaWebDto.getMatricola());
+    }
+
+
+    @Test
+    @Ignore // TODO
+    public void testGetGerarachiaIstituti() {
 
         List<NodeDto> istituti = aceService.getGerarchiaIstituti();
 
