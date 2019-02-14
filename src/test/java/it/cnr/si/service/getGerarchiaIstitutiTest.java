@@ -3,6 +3,8 @@ package it.cnr.si.service;
 import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
+import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import org.junit.Test;
@@ -17,6 +19,9 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.junit.Assert.assertEquals;
 
@@ -133,6 +138,23 @@ public class getGerarchiaIstitutiTest {
                 log.info("  * {}", format(figlio.entitaOrganizzativa));
             });
         });
+
+    }
+
+    @Test
+    public void testGetSedePrincipaleDiUnIstituto() {
+
+        List<NodeDto> roots = aceService.getGerarchiaScientifica();
+
+        NodeDto istituto = roots.get(2).getChildren().get(3);
+
+        Optional<NodeDto> first = istituto.getChildren()
+                .stream()
+                .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getDescr().equals(TipiEntitaOrganizzativa.SEDE_PRINCIPALE_ISTITUTO.getDescr()))
+                .findFirst();
+
+
+        log.info("{}", format(first.get().entitaOrganizzativa));
 
     }
 

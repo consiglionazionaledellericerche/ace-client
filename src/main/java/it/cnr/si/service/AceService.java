@@ -139,4 +139,11 @@ public class AceService {
         return istituti;
     }
 
+    public List<NodeDto> getGerarchiaScientifica() {
+        final int tipoGerarchiaScientifica = 1;
+        Map<String, Object> queryParams = new HashMap<>();
+        queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+        return ace.getGerarchia(queryParams);
+    }
+
 }
