@@ -158,6 +158,21 @@ public class getGerarchiaIstitutiTest {
 
     }
 
+    @Test
+    public void testGetGerarachiaUffici() {
+
+        List<NodeDto> sedi = aceService.getGerarchiaUffici();
+
+        // esempio di output degli istituti e figli
+        sedi.forEach(sede -> {
+            log.info("{}", format(sede.entitaOrganizzativa));
+            sede.children.forEach(figlio -> {
+                log.info("  * {}", format(figlio.entitaOrganizzativa));
+            });
+        });
+
+    }
+
     private static String format(EntitaOrganizzativaWebDto dto) {
         return String.format("[%s, %s, %s, %s]", dto.getIdnsip(), dto.getDenominazione(),
                 dto.getIndirizzoPrincipale(), dto.getTipo().getDescr());
