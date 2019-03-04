@@ -9,11 +9,13 @@ import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -23,6 +25,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.annotation.PostConstruct;
 import lombok.val;
@@ -128,7 +131,10 @@ public class AceService {
   }
 
   public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
-    return entitaOrganizzativaFind(null, null, null, LocalDate.now(), null).getItems();
+
+    final int idIstituto = getIdTipoEo(TipiEntitaOrganizzativa.ISTITUTO);
+    return entitaOrganizzativaFind(null, null, null, LocalDate.now(), idIstituto)
+        .getItems();
   }
 
   public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
@@ -145,7 +151,7 @@ public class AceService {
     val roots = ace.getGerarchia(queryParams);
     List<NodeDto> istituti = new ArrayList<>();
 
-    final int idIstituto = 1;
+    final int idIstituto = getIdTipoEo(TipiEntitaOrganizzativa.ISTITUTO);
 
     // filtro della gerarchia in modo da avere solo gli istituti
     roots.forEach(root -> {
@@ -164,9 +170,7 @@ public class AceService {
     Map<String, Object> queryParams = new HashMap<>();
     queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
 
-    List<NodeDto> istituti = ace.getGerarchia(queryParams);
-
-    return istituti;
+    return ace.getGerarchia(queryParams);
   }
 
   public List<NodeDto> getGerarchiaScientifica() {
@@ -174,6 +178,36 @@ public class AceService {
     Map<String, Object> queryParams = new HashMap<>();
     queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
     return ace.getGerarchia(queryParams);
+  }
+
+  public List<TipoEntitaOrganizzativaDto> getTipiEo(Integer page, Integer offset, String descr,
+      LocalDate data, LocalDate inizio, LocalDate fine) {
+    Map<String, Object> params = new HashMap<>();
+    params.put("page", page);
+    params.put("offset", offset);
+    params.put("descr", descr);
+    params.put("data", data);
+    params.put("inizio", inizio);
+    params.put("fine", fine);
+
+    params.values().removeIf(Objects::isNull);
+
+    return ace.tipiEntitaOrganizzativa(params).getItems();
+  }
+
+  public Integer getIdTipoEo(TipiEntitaOrganizzativa tipoEo) {
+    // In Teoria l'id dei tipi su ace non dovrebbe mai cambiare...in teoria
+    Optional<TipoEntitaOrganizzativaDto> tipo = getTipiEo(null, null, tipoEo.getDescr(), null,
+        null, null)
+        .stream()
+        // Per essere sicuri che il server abbia dato la risposta sperata
+        .filter(t -> t.getDescr().equals(tipoEo.getDescr()))
+        .findAny();
+    if (!tipo.isPresent()) {
+      throw new RuntimeException(
+          String.format("impossibile recuperare l'id del tipo %s dal server", tipoEo.getDescr()));
+    }
+    return tipo.get().getId();
   }
 
 }

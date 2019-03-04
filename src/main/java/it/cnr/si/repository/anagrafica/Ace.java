@@ -14,9 +14,12 @@ import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
+import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Headers({"Content-Type: application/json"})
 public interface Ace {
@@ -70,6 +73,9 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/entitaorganizzativa/{id}")
   EntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
+
+  @RequestLine("GET /ace/v1/tipoentitaorganizzativa")
+  PageDto<TipoEntitaOrganizzativaDto> tipiEntitaOrganizzativa(@QueryMap Map<String, ?> query);
 
   /**
    * Restituisce l'intero albero di una gerachia alla data richiesta.
