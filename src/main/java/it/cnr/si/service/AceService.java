@@ -5,156 +5,175 @@ import com.google.gson.GsonBuilder;
 import feign.Feign;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
-import it.cnr.si.service.dto.anagrafica.base.NodeDto;
-import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
-import it.cnr.si.service.dto.anagrafica.letture.*;
+import it.cnr.si.service.dto.anagrafica.base.NodeDto;
+import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import javax.annotation.PostConstruct;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.PostConstruct;
-import java.text.SimpleDateFormat;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.stream.Collectors;
-
 @Service
 public class AceService {
 
-    @Value("${ace.url}")
-    private String baseUrl;
-    @Value("${ace.username}")
-    private String username;
-    @Value("${ace.password}")
-    private String password;
+  @Value("${ace.url}")
+  private String baseUrl;
+  @Value("${ace.username}")
+  private String clientUsername;
+  @Value("${ace.password}")
+  private String clientPassword;
 
-    private AuthService authService;
-    private Ace ace;
+  private AuthService authService;
+  private Ace ace;
 
-    public AceService(AuthService authService) {
-        this.authService = authService;
-    }
+  public AceService(AuthService authService) {
+    this.authService = authService;
+  }
 
-    @PostConstruct
-    public void init() {
+  @PostConstruct
+  public void init() {
 
-        DateTimeFormatter formatter = DateTimeFormatter
-                .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
-                .withZone(ZoneId.of("Europe/Rome"));
+    DateTimeFormatter formatter = DateTimeFormatter
+        .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
+        .withZone(ZoneId.of("Europe/Rome"));
 
-        GsonJava8TypeAdapterFactory typeAdapterFactory = new GsonJava8TypeAdapterFactory()
-                .setInstantFormatter(formatter);
+    GsonJava8TypeAdapterFactory typeAdapterFactory = new GsonJava8TypeAdapterFactory()
+        .setInstantFormatter(formatter);
 
-        Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
+    Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
-        ace = Feign.builder()
-                .requestInterceptor(new TokenRequestInterceptor(authService, username, password))
-                .decoder(new GsonDecoder(gsonParser))
-                .encoder(new GsonEncoder(gsonParser))
-                .target(Ace.class, baseUrl);
+    ace = Feign.builder()
+        .requestInterceptor(
+            new TokenRequestInterceptor(authService, clientUsername, clientPassword))
+        .decoder(new GsonDecoder(gsonParser))
+        .encoder(new GsonEncoder(gsonParser))
+        .target(Ace.class, baseUrl);
 
-    }
+  }
 
-    public PersonaWebDto getPersonaByUsername(String username) {
-        return ace.personaByUsername(username);
-    }
+  public PersonaWebDto getPersonaByUsername(String username) {
+    return ace.personaByUsername(username);
+  }
 
-    public PersonaWebDto personaById(int id) {
-        return ace.personaById(id);
-    }
+  public PersonaWebDto personaById(int id) {
+    return ace.personaById(id);
+  }
 
-    public PersonaWebDto personaByUsername(String username) {
-        return ace.personaByUsername(username);
-    }
+  public PersonaWebDto personaByUsername(String username) {
+    return ace.personaByUsername(username);
+  }
 
-    public PageDto<PersonaWebDto> getPersone(Map<String, ?> query) {
-        return ace.getPersone(query);
-    }
+  public PageDto<PersonaWebDto> getPersone(Map<String, ?> query) {
+    return ace.getPersone(query);
+  }
 
-    public List<PersonaWebDto> find(Map<String, ?> query) {
-        return ace.find(query);
-    }
+  public List<PersonaWebDto> find(Map<String, ?> query) {
+    return ace.find(query);
+  }
 
-    public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
-        return ace.personaEntitaOrganizzativaById(id);
-    }
+  public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
+    return ace.personaEntitaOrganizzativaById(id);
+  }
 
-    public List<RuoloWebDto> ruoliAttivi(String username) {
-        return ace.ruoliAttivi(username);
-    }
+  public List<RuoloWebDto> ruoliAttivi(String username) {
+    return ace.ruoliAttivi(username);
+  }
 
-    public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
-        String stringDate = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        return ace.listaIstitutiAttivi(stringDate).getItems();
-    }
+  public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
+    return ace.utentiInRuoloEo(idRuolo, idEo);
+  }
 
-    public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
-        return ace.findIstitutiByTerm(term).getItems();
-    }
+  public ArrayList<RuoloUtenteWebDto> ruoloUtente(String persona) {
+    return ace.ruoloUtente(persona);
+  }
 
-    public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
-        return ace.utentiInRuoloEo(idRuolo, idEo);
-    }
+  public RuoloWebDto getRuoloBySigla(String sigla) {
+    return ace.ruoloBySigla(sigla);
+  }
 
-    public ArrayList<RuoloUtenteWebDto> ruoloUtente(String persona) {
-        return ace.ruoloUtente(persona);
-    }
+  public EntitaOrganizzativaWebDto entitaOrganizzativaById(int id) {
+    return ace.entitaOrganizzativaById(id);
+  }
 
-    public RuoloWebDto getRuoloBySigla(String sigla) {
-        return ace.ruoloBySigla(sigla);
-    }
+  public PageDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(Integer page, Integer offset,
+      String term, LocalDate data, Integer tipo) {
 
-    public EntitaOrganizzativaWebDto entitaOrganizzativaById(int id) {
-        return ace.entitaOrganizzativaById(id);
-    }
+    Map<String, Object> params = new HashMap<>();
+    params.put("page", page);
+    params.put("offset", offset);
+    params.put("term", term);
+    params.put("data", data);
+    params.put("tipo", tipo);
 
-    public RisultatoRicercaWebDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(String term) {
-        return ace.entitaOrganizzativaFind(term);
-    }
+    params.values().removeIf(Objects::isNull);
 
-    public List<NodeDto> getGerarchiaIstituti() {
+    return ace.entitaOrganizzativaFind(params);
+  }
 
-        final int tipoGerarchiaScientifica = 1;
-        Map<String, Object> queryParams = new HashMap<>();
-        queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+  public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
+    return entitaOrganizzativaFind(null, null, null, LocalDate.now(), null).getItems();
+  }
 
-        // Recupero di tutta la gerarchia
-        val roots = ace.getGerarchia(queryParams);
-        List<NodeDto> istituti = new ArrayList<>();
+  public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
+    return entitaOrganizzativaFind(null, null, term, null, null).getItems();
+  }
 
-        final int idIstituto = 1;
+  public List<NodeDto> getGerarchiaIstituti() {
 
-        // filtro della gerarchia in modo da avere solo gli istituti
-        roots.forEach(root -> {
-            val institutes = TreeExplorer.traverse(root)
-                    .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getId().equals(idIstituto))
-                    .collect(Collectors.toList());
-            istituti.addAll(institutes);
-        });
+    final int tipoGerarchiaScientifica = 1;
+    Map<String, Object> queryParams = new HashMap<>();
+    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
 
-        return istituti;
-    }
+    // Recupero di tutta la gerarchia
+    val roots = ace.getGerarchia(queryParams);
+    List<NodeDto> istituti = new ArrayList<>();
 
-    public List<NodeDto> getGerarchiaUffici() {
+    final int idIstituto = 1;
 
-        final int tipoGerarchiaScientifica = 2;
-        Map<String, Object> queryParams = new HashMap<>();
-        queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+    // filtro della gerarchia in modo da avere solo gli istituti
+    roots.forEach(root -> {
+      val institutes = TreeExplorer.traverse(root)
+          .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getId().equals(idIstituto))
+          .collect(Collectors.toList());
+      istituti.addAll(institutes);
+    });
 
-        List<NodeDto> istituti = ace.getGerarchia(queryParams);
+    return istituti;
+  }
 
-        return istituti;
-    }
+  public List<NodeDto> getGerarchiaUffici() {
 
-    public List<NodeDto> getGerarchiaScientifica() {
-        final int tipoGerarchiaScientifica = 1;
-        Map<String, Object> queryParams = new HashMap<>();
-        queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
-        return ace.getGerarchia(queryParams);
-    }
+    final int tipoGerarchiaScientifica = 2;
+    Map<String, Object> queryParams = new HashMap<>();
+    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+
+    List<NodeDto> istituti = ace.getGerarchia(queryParams);
+
+    return istituti;
+  }
+
+  public List<NodeDto> getGerarchiaScientifica() {
+    final int tipoGerarchiaScientifica = 1;
+    Map<String, Object> queryParams = new HashMap<>();
+    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+    return ace.getGerarchia(queryParams);
+  }
 
 }
