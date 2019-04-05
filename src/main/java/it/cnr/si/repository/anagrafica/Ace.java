@@ -7,11 +7,7 @@ import feign.RequestLine;
 import feign.Response;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
-import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
@@ -64,6 +60,9 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/ruoloutente/persona/{username}")
   ArrayList<RuoloUtenteWebDto> ruoloUtente(@Param("username") String username);
+
+  @RequestLine("GET /ace/v1/utente/{username}")
+  UtenteWebDto getUtente(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
   ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);

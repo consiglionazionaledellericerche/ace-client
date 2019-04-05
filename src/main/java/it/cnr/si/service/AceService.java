@@ -10,11 +10,7 @@ import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
-import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
-import it.cnr.si.service.dto.anagrafica.letture.RuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -73,6 +69,10 @@ public class AceService {
 
   public PersonaWebDto personaById(int id) {
     return ace.personaById(id);
+  }
+
+  public UtenteWebDto getUtente(String username) {
+    return ace.getUtente(username);
   }
 
   public PersonaWebDto personaByUsername(String username) {
