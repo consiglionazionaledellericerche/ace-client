@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
@@ -49,7 +50,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
                 token = authService.getRefreshedToken(token.getRefresh_token());
                 bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
             } catch (FeignException e) {
-                if (e.status() == 401) {
+                if (e.status() == HttpStatus.UNAUTHORIZED.value()) {
                     log.info("Token scaduto, riloggo con Ace");
                     login();
                 } else {
