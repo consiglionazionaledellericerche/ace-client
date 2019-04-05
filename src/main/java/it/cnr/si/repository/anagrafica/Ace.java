@@ -15,6 +15,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Headers({"Content-Type: application/json"})
@@ -62,7 +64,7 @@ public interface Ace {
   ArrayList<RuoloUtenteWebDto> ruoloUtente(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/utente/{username}")
-  UtenteWebDto getUtente(@Param("username") String username);
+  UtenteDto getUtente(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
   ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);

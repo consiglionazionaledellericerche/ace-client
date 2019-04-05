@@ -24,6 +24,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.annotation.PostConstruct;
+
+import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,7 +73,7 @@ public class AceService {
     return ace.personaById(id);
   }
 
-  public UtenteWebDto getUtente(String username) {
+  public UtenteDto getUtente(String username) {
     return ace.getUtente(username);
   }
 
