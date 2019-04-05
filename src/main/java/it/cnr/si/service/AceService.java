@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 import javax.annotation.PostConstruct;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -38,17 +39,13 @@ public class AceService {
 
   @Value("${ace.url}")
   private String baseUrl;
-  @Value("${ace.username}")
-  private String clientUsername;
-  @Value("${ace.password}")
-  private String clientPassword;
 
+  @Autowired
+  private TokenRequestInterceptor tokenRequestInterceptor;
+
+  @Autowired
   private AuthService authService;
   private Ace ace;
-
-  public AceService(AuthService authService) {
-    this.authService = authService;
-  }
 
   @PostConstruct
   public void init() {
@@ -63,8 +60,7 @@ public class AceService {
     Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
     ace = Feign.builder()
-        .requestInterceptor(
-            new TokenRequestInterceptor(authService, clientUsername, clientPassword))
+        .requestInterceptor(tokenRequestInterceptor)
         .decoder(new GsonDecoder(gsonParser))
         .encoder(new GsonEncoder(gsonParser))
         .target(Ace.class, baseUrl);
