@@ -1,6 +1,7 @@
 package it.cnr.si.service;
 
 import it.cnr.si.AceClientConfiguration;
+import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
