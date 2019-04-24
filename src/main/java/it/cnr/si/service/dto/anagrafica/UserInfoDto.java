@@ -216,4 +216,116 @@ public class UserInfoDto implements Serializable {
     public void setTelefono_comunicazioni(String telefono_comunicazioni) {
         this.telefono_comunicazioni = telefono_comunicazioni;
     }
+
+    public String getEmail_comunicazioni() {
+        return email_comunicazioni;
+    }
+
+    public void setEmail_comunicazioni(String email_comunicazioni) {
+        this.email_comunicazioni = email_comunicazioni;
+    }
+
+    public String getProfilo() {
+        return profilo;
+    }
+
+    public void setProfilo(String profilo) {
+        this.profilo = profilo;
+    }
+
+    public String getStruttura_appartenenza() {
+        return struttura_appartenenza;
+    }
+
+    public void setStruttura_appartenenza(String struttura_appartenenza) {
+        this.struttura_appartenenza = struttura_appartenenza;
+    }
+
+    public String[] getSettore_scientifico_tecnologico() {
+        return settore_scientifico_tecnologico;
+    }
+
+    public void setSettore_scientifico_tecnologico(String[] settore_scientifico_tecnologico) {
+        this.settore_scientifico_tecnologico = settore_scientifico_tecnologico;
+    }
+
+    public String[] getArea_scientifica() {
+        return area_scientifica;
+    }
+
+    public void setArea_scientifica(String[] area_scientifica) {
+        this.area_scientifica = area_scientifica;
+    }
+
+    public String getCodice_sede() {
+        return codice_sede;
+    }
+
+    public void setCodice_sede(String codice_sede) {
+        this.codice_sede = codice_sede;
+    }
+
+    public String getSigla_sede() {
+        return sigla_sede;
+    }
+
+    public void setSigla_sede(String sigla_sede) {
+        this.sigla_sede = sigla_sede;
+    }
+
+    public String getCitta_sede() {
+        return citta_sede;
+    }
+
+    public void setCitta_sede(String citta_sede) {
+        this.citta_sede = citta_sede;
+    }
+
+    public String getCodice_uo() {
+        return codice_uo;
+    }
+
+    public void setCodice_uo(String codice_uo) {
+        this.codice_uo = codice_uo;
+    }
+
+    public String getLivello_profilo() {
+        return livello_profilo;
+    }
+
+    public void setLivello_profilo(String livello_profilo) {
+        this.livello_profilo = livello_profilo;
+    }
+
+    public Integer getMatricola() {
+        return matricola;
+    }
+
+    public void setMatricola(Integer matricola) {
+        this.matricola = matricola;
+    }
+
+    public String getUid() {
+        return uid;
+    }
+
+    public void setUid(String uid) {
+        this.uid = uid;
+    }
+
+    public String getData_cessazione() {
+        return data_cessazione;
+    }
+
+    public void setData_cessazione(String data_cessazione) {
+        this.data_cessazione = data_cessazione;
+    }
+
+    public String getScadenza_account() {
+        return scadenza_account;
+    }
+
+    public void setScadenza_account(String scadenza_account) {
+        this.scadenza_account = scadenza_account;
+    }
 }
