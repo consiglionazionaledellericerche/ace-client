@@ -19,7 +19,7 @@ public class AuthService {
     private AuthJWT authJWT;
 
     @PostConstruct
-    public void init() {
+    private void init() {
         authJWT = Feign.builder()
             .decoder(new GsonDecoder())
             .encoder(new FormEncoder(new GsonEncoder()))

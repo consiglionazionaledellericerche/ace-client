@@ -12,25 +12,19 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import javax.annotation.PostConstruct;
-
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.PostConstruct;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class AceService {
@@ -49,19 +43,19 @@ public class AceService {
   public void init() {
 
     DateTimeFormatter formatter = DateTimeFormatter
-        .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
-        .withZone(ZoneId.of("Europe/Rome"));
+            .ofPattern("yyyy-MM-dd HH:mm:ss.SSS", Locale.ITALIAN)
+            .withZone(ZoneId.of("Europe/Rome"));
 
     GsonJava8TypeAdapterFactory typeAdapterFactory = new GsonJava8TypeAdapterFactory()
-        .setInstantFormatter(formatter);
+            .setInstantFormatter(formatter);
 
     Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
     ace = Feign.builder()
-        .requestInterceptor(tokenRequestInterceptor)
-        .decoder(new GsonDecoder(gsonParser))
-        .encoder(new GsonEncoder(gsonParser))
-        .target(Ace.class, baseUrl);
+            .requestInterceptor(tokenRequestInterceptor)
+            .decoder(new GsonDecoder(gsonParser))
+            .encoder(new GsonEncoder(gsonParser))
+            .target(Ace.class, baseUrl);
 
   }
 
@@ -114,7 +108,7 @@ public class AceService {
   }
 
   public PageDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(Integer page, Integer offset,
-      String term, LocalDate data, Integer tipo) {
+                                                                    String term, LocalDate data, Integer tipo) {
 
     Map<String, Object> params = new HashMap<>();
     params.put("page", page);
@@ -132,7 +126,7 @@ public class AceService {
 
     final int idIstituto = getIdTipoEo(TipiEntitaOrganizzativa.ISTITUTO);
     return entitaOrganizzativaFind(null, null, null, LocalDate.now(), idIstituto)
-        .getItems();
+            .getItems();
   }
 
   public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
@@ -154,8 +148,8 @@ public class AceService {
     // filtro della gerarchia in modo da avere solo gli istituti
     roots.forEach(root -> {
       val institutes = TreeExplorer.traverse(root)
-          .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getId().equals(idIstituto))
-          .collect(Collectors.toList());
+              .filter(nodeDto -> nodeDto.entitaOrganizzativa.getTipo().getId().equals(idIstituto))
+              .collect(Collectors.toList());
       istituti.addAll(institutes);
     });
 
@@ -179,7 +173,7 @@ public class AceService {
   }
 
   public List<TipoEntitaOrganizzativaDto> getTipiEo(Integer page, Integer offset, String descr,
-      LocalDate data, LocalDate inizio, LocalDate fine) {
+                                                    LocalDate data, LocalDate inizio, LocalDate fine) {
     Map<String, Object> params = new HashMap<>();
     params.put("page", page);
     params.put("offset", offset);
@@ -196,14 +190,14 @@ public class AceService {
   public Integer getIdTipoEo(TipiEntitaOrganizzativa tipoEo) {
     // In Teoria l'id dei tipi su ace non dovrebbe mai cambiare...in teoria
     Optional<TipoEntitaOrganizzativaDto> tipo = getTipiEo(null, null, tipoEo.getDescr(), null,
-        null, null)
-        .stream()
-        // Per essere sicuri che il server abbia dato la risposta sperata
-        .filter(t -> t.getDescr().equals(tipoEo.getDescr()))
-        .findAny();
+            null, null)
+            .stream()
+            // Per essere sicuri che il server abbia dato la risposta sperata
+            .filter(t -> t.getDescr().equals(tipoEo.getDescr()))
+            .findAny();
     if (!tipo.isPresent()) {
       throw new RuntimeException(
-          String.format("impossibile recuperare l'id del tipo %s dal server", tipoEo.getDescr()));
+              String.format("impossibile recuperare l'id del tipo %s dal server", tipoEo.getDescr()));
     }
     return tipo.get().getId();
   }

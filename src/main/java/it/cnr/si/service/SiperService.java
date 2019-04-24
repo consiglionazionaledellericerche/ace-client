@@ -5,7 +5,6 @@ import feign.auth.BasicAuthRequestInterceptor;
 import feign.form.FormEncoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
-import it.cnr.si.repository.anagrafica.AuthJWT;
 import it.cnr.si.repository.anagrafica.Siper;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,7 +25,7 @@ public class SiperService {
     private Siper siper;
 
     @PostConstruct
-    public void init() {
+    private void init() {
         siper = Feign.builder()
                 .requestInterceptor(new BasicAuthRequestInterceptor(username, password))
                 .decoder(new GsonDecoder())
