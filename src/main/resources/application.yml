@@ -1,9 +1,9 @@
 ace:
-    url: "http://localhost:5555/api"
-    username: usernamne
-    password: password
+    url:
+    username:
+    password:
 
 siper:
-    url: "https://localhost/siper"
-    username: username
-    password: password
+    url: false
+    username:
+    password:

@@ -8,11 +8,23 @@ import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Siper;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
 
+/**
+ * Chi utilizza questa classe deve necessariamente definire all'interno della propria applicazione
+ * le seguenti properties
+ *
+ * siper.url, siper.username, siper.password
+ *
+ * Altrimenti l'avvio dell'applicazione fallisce con errore
+ * No qualifying bean of type [it.cnr.si.service.SiperService] found for dependency [it.cnr.si.service.SiperService]
+ *
+ */
 @Service
+@ConditionalOnProperty(name = "siper.url")
 public class SiperService {
 
     @Value("${siper.url}")
@@ -36,6 +48,5 @@ public class SiperService {
     public UserInfoDto getUserInfo(String username) {
         return siper.getUserInfo(username);
     }
-
 
 }
