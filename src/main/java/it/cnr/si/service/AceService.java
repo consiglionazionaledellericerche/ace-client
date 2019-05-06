@@ -10,6 +10,7 @@ import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
+import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
@@ -85,6 +86,37 @@ public class AceService {
 
   public PersonaEntitaOrganizzativaWebDto personaEntitaOrganizzativaById(int id) {
     return ace.personaEntitaOrganizzativaById(id);
+  }
+
+  public List<PersonaEntitaOrganizzativaWebDto> personaEntitaOrganizzativaFind(
+          Integer id,
+          LocalDate dataUva,
+          Integer entitaOrganizzativa,
+          Integer persona,
+          TipoAppartenenza tipoAppartenenza,
+          LocalDate inizioValidita,
+          LocalDate fineValidita,
+          String provvedimento,
+          String note
+  ) {
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("id", id);
+    params.put("dataUva", dataUva);
+    params.put("entitaOrganizzativa", entitaOrganizzativa);
+    params.put("persona", persona);
+    params.put("tipoAppartenenza", tipoAppartenenza);
+    params.put("inizioValidita", inizioValidita);
+    params.put("fineValidita", fineValidita);
+    params.put("provvedimento", provvedimento);
+    params.put("note", note);
+    params.values().removeIf(Objects::isNull);
+
+    return personaEntitaOrganizzativaFind(params);
+  }
+
+  public List<PersonaEntitaOrganizzativaWebDto> personaEntitaOrganizzativaFind(Map<String, Object> params) {
+    return ace.personaEntitaOrganizzativaFind(params);
   }
 
   public List<RuoloWebDto> ruoliAttivi(String username) {
