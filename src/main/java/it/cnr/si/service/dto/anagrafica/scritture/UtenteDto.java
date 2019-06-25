@@ -16,7 +16,7 @@ public class UtenteDto extends BaseDto {
 
   private String username;
   private String email;
-  private Integer persona;
+  private PersonaDto persona;
   private boolean inattivo;
 
 }
