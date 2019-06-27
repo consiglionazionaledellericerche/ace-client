@@ -235,22 +235,12 @@ public class AceService {
     return tipo.get().getId();
   }
 
-  public void associaRuoloPersona(Integer idRuolo, Integer idPersona, Integer idEo) {
-    associaRuoloPersona(idRuolo, idPersona, idEo, null, null, false, false, null, null);
+  public RuoloPersonaWebDto associaRuoloPersona(Integer idRuolo, Integer idPersona, Integer idEo) {
+    return associaRuoloPersona(idRuolo, idPersona, idEo,
+            null, null, false, false, null, null);
   }
 
-  /*
-    "delega": false,
-  "entitaOrganizzativa": 2262,
-  "fineValidita": "",
-
-  "inizioValidita": "",
-  "note": "",
-  "persona": 17135,
-  "provvedimento": "string",
-  "ruolo": 10
-   */
-  public void associaRuoloPersona(
+  public RuoloPersonaWebDto associaRuoloPersona(
           Integer idRuolo,
           Integer idPersona,
           Integer idEo,
@@ -273,12 +263,12 @@ public class AceService {
     dto.setProvvedimento(provvedimento);
     dto.setNote(note);
 
-    associaRuoloPersona(dto);
+    return associaRuoloPersona(dto);
 
   }
 
-  public void associaRuoloPersona(RuoloPersonaDto dto) {
-    ace.associaRuoloPersona(dto);
+  public RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto) {
+    return ace.associaRuoloPersona(dto);
   }
 
 }

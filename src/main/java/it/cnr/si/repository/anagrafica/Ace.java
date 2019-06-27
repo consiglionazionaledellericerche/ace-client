@@ -89,7 +89,7 @@ public interface Ace {
   List<NodeDto> getGerarchia(@QueryMap Map<String, ?> query);
 
   @RequestLine("POST /ace/v1/ruolopersona/create")
-  Object associaRuoloPersona(RuoloPersonaDto dto);
+  RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto);
 
 
 }
