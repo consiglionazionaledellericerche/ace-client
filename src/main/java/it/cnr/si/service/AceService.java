@@ -12,6 +12,7 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
+import it.cnr.si.service.dto.anagrafica.scritture.RuoloPersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import lombok.val;
@@ -232,6 +233,52 @@ public class AceService {
               String.format("impossibile recuperare l'id del tipo %s dal server", tipoEo.getDescr()));
     }
     return tipo.get().getId();
+  }
+
+  public void associaRuoloPersona(Integer idRuolo, Integer idPersona, Integer idEo) {
+    associaRuoloPersona(idRuolo, idPersona, idEo, null, null, false, false, null, null);
+  }
+
+  /*
+    "delega": false,
+  "entitaOrganizzativa": 2262,
+  "fineValidita": "",
+
+  "inizioValidita": "",
+  "note": "",
+  "persona": 17135,
+  "provvedimento": "string",
+  "ruolo": 10
+   */
+  public void associaRuoloPersona(
+          Integer idRuolo,
+          Integer idPersona,
+          Integer idEo,
+          LocalDate inizioValidita,
+          LocalDate fineValidita,
+          boolean delega,
+          boolean admin,
+          String provvedimento,
+          String note) {
+
+    RuoloPersonaDto dto = new RuoloPersonaDto();
+
+    dto.setPersona(idPersona);
+    dto.setEntitaOrganizzativa(idEo);
+    dto.setRuolo(idRuolo);
+    dto.setInizioValidita(inizioValidita);
+    dto.setFineValidita(fineValidita);
+    dto.setDelega(delega);
+    dto.setAdmin(admin);
+    dto.setProvvedimento(provvedimento);
+    dto.setNote(note);
+
+    associaRuoloPersona(dto);
+
+  }
+
+  public void associaRuoloPersona(RuoloPersonaDto dto) {
+    ace.associaRuoloPersona(dto);
   }
 
 }

@@ -8,15 +8,13 @@ import feign.Response;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.letture.*;
-import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
+import it.cnr.si.service.dto.anagrafica.scritture.*;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Headers({"Content-Type: application/json"})
@@ -89,5 +87,9 @@ public interface Ace {
    */
   @RequestLine("GET /ace/v1/gerarchia/tree")
   List<NodeDto> getGerarchia(@QueryMap Map<String, ?> query);
+
+  @RequestLine("POST /ace/v1/ruolopersona/create")
+  Object associaRuoloPersona(RuoloPersonaDto dto);
+
 
 }
