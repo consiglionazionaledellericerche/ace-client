@@ -70,6 +70,10 @@ public interface Ace {
   @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
   ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);
 
+  // TODO questo metodo lavora sulla url ruolopersona, ma restituisce RuoloUtente e non RuoloPersona
+  @RequestLine("GET /ace/v1/ruolopersona")
+  PageDto<RuoloUtenteWebDto> ruoloPersonaFind(@QueryMap Map<String, ?> query);
+
   @RequestLine("GET /ace/v1/ruolo/{sigla}")
   RuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
 

@@ -3,6 +3,7 @@ package it.cnr.si.service;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import feign.Feign;
+import feign.RequestInterceptor;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
@@ -35,7 +36,7 @@ public class AceService {
   private String baseUrl;
 
   @Autowired
-  private TokenRequestInterceptor tokenRequestInterceptor;
+  private RequestInterceptor tokenRequestInterceptor;
 
   @Autowired
   private AuthService authService;
@@ -126,6 +127,16 @@ public class AceService {
 
   public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
     return ace.utentiInRuoloEo(idRuolo, idEo);
+  }
+
+  public List<RuoloUtenteWebDto> getUtentiInRuoloCnr(int idRuolo) {
+
+    Map<String, Object> params = new HashMap<>();
+
+    params.put("data", LocalDate.now());
+    params.put("ruolo", idRuolo);
+
+    return ace.ruoloPersonaFind(params).getItems();
   }
 
   public ArrayList<RuoloUtenteWebDto> ruoloUtente(String persona) {
