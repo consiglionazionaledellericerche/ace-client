@@ -95,5 +95,9 @@ public interface Ace {
   @RequestLine("POST /ace/v1/ruolopersona/create")
   RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto);
 
+  @RequestLine("GET /ace/v1/gerarchia/tree/entitaorganizzativa/{id}?dateRif={date}&tipo={tipo}")
+  List<NodeDto> getAlberoPerEntitaOrganizzativa(@Param("id") long id, @Param("date") LocalDate date, @Param("tipo") long tipo);
 
+  @RequestLine("GET /ace/v1/gerarchia/{id}")
+  GerarchiaWebDto getGerarchiaById(@Param("id") long id);
 }

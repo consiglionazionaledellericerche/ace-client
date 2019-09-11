@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
-@JsonTest
 public class RuoloPersonaTest {
 
     private static final Logger log = LoggerFactory.getLogger(RuoloPersonaTest.class);

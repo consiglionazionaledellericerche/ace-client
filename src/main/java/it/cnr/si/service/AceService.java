@@ -13,6 +13,7 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
+import it.cnr.si.service.dto.anagrafica.scritture.EntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.RuoloPersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
@@ -179,9 +180,9 @@ public class AceService {
 
   public List<NodeDto> getGerarchiaIstituti() {
 
-    final int tipoGerarchiaScientifica = 1;
+    final int tipoGerarchia = 1;
     Map<String, Object> queryParams = new HashMap<>();
-    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+    queryParams.put("tipo", tipoGerarchia);
 
     // Recupero di tutta la gerarchia
     val roots = ace.getGerarchia(queryParams);
@@ -202,19 +203,40 @@ public class AceService {
 
   public List<NodeDto> getGerarchiaUffici() {
 
-    final int tipoGerarchiaScientifica = 2;
+    final int tipoGerarchia = 2;
     Map<String, Object> queryParams = new HashMap<>();
-    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+    queryParams.put("tipo", tipoGerarchia);
 
     return ace.getGerarchia(queryParams);
   }
 
   public List<NodeDto> getGerarchiaScientifica() {
-    final int tipoGerarchiaScientifica = 1;
+    final int tipoGerarchia = 1;
     Map<String, Object> queryParams = new HashMap<>();
-    queryParams.putIfAbsent("tipo", tipoGerarchiaScientifica);
+    queryParams.put("tipo", tipoGerarchia);
     return ace.getGerarchia(queryParams);
   }
+
+  public EntitaOrganizzativaDto getParent(long id) {
+
+    List<NodeDto> roots = ace.getAlberoPerEntitaOrganizzativa(id, LocalDate.now(), 1);
+    if (roots.size() == 0)
+      roots = ace.getAlberoPerEntitaOrganizzativa(id, LocalDate.now(), 2);
+    if (roots.size() == 0)
+      throw new IllegalStateException("Gerarchia Scientifica o Amministrativa non trovata per l'EO "+ id);
+
+    List<NodeDto> eoNode = TreeExplorer.traverse(roots.get(0))
+            .filter(node -> node.entitaOrganizzativa.getId() == id)
+            .collect(Collectors.toList());
+
+    if (eoNode.size() != 1)
+        throw new IllegalStateException("EO non trovato nella sua gerarchia "+ id);
+
+    return Optional.ofNullable(ace.getGerarchiaById(eoNode.get(0).gerarchiaId).getPadre())
+            .orElseThrow(() -> new IllegalArgumentException("Il nodo "+id+" e' radice, non ha padri"));
+  }
+
+
 
   public List<TipoEntitaOrganizzativaDto> getTipiEo(Integer page, Integer offset, String descr,
                                                     LocalDate data, LocalDate inizio, LocalDate fine) {
