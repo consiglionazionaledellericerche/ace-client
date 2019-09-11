@@ -3,6 +3,7 @@ package it.cnr.si.service.dto.anagrafica.base;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDtoForGerarchia;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class NodeDto implements INode<NodeDto> {
   @JsonInclude(Include.NON_NULL)
   public Boolean eoPath;
 
-  public EntitaOrganizzativaWebDto entitaOrganizzativa;
+  public EntitaOrganizzativaWebDtoForGerarchia entitaOrganizzativa;
   // public NodeDto parent;
   public LocalDate from;
   public LocalDate to;

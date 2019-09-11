@@ -7,6 +7,7 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDtoForGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -174,7 +175,7 @@ public class getGerarchiaIstitutiTest {
 
     }
 
-    private static String format(EntitaOrganizzativaWebDto dto) {
+    private static String format(EntitaOrganizzativaWebDtoForGerarchia dto) {
         return String.format("[%s, %s, %s, %s]", dto.getIdnsip(), dto.getDenominazione(),
                 dto.getIndirizzoPrincipale(), dto.getTipo().getDescr());
     }
