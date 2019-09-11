@@ -217,23 +217,14 @@ public class AceService {
     return ace.getGerarchia(queryParams);
   }
 
-  public EntitaOrganizzativaDto getParent(long id) {
+  public List<GerarchiaWebDto> getParentsForEo(long id) {
 
-    List<NodeDto> roots = ace.getAlberoPerEntitaOrganizzativa(id, LocalDate.now(), 1);
-    if (roots.size() == 0)
-      roots = ace.getAlberoPerEntitaOrganizzativa(id, LocalDate.now(), 2);
-    if (roots.size() == 0)
-      throw new IllegalStateException("Gerarchia Scientifica o Amministrativa non trovata per l'EO "+ id);
+    List<NodeDto> roots = ace.getAlberoPerEntitaOrganizzativa(id, LocalDate.now(), null);
 
-    List<NodeDto> eoNode = TreeExplorer.traverse(roots.get(0))
+    return TreeExplorer.traverse(roots.get(0))
             .filter(node -> node.entitaOrganizzativa.getId() == id)
+            .map(eoNode -> ace.getGerarchiaById(eoNode.gerarchiaId))
             .collect(Collectors.toList());
-
-    if (eoNode.size() != 1)
-        throw new IllegalStateException("EO non trovato nella sua gerarchia "+ id);
-
-    return Optional.ofNullable(ace.getGerarchiaById(eoNode.get(0).gerarchiaId).getPadre())
-            .orElseThrow(() -> new IllegalArgumentException("Il nodo "+id+" e' radice, non ha padri"));
   }
 
 

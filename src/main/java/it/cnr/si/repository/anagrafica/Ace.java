@@ -96,7 +96,7 @@ public interface Ace {
   RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto);
 
   @RequestLine("GET /ace/v1/gerarchia/tree/entitaorganizzativa/{id}?dateRif={date}&tipo={tipo}")
-  List<NodeDto> getAlberoPerEntitaOrganizzativa(@Param("id") long id, @Param("date") LocalDate date, @Param("tipo") long tipo);
+  List<NodeDto> getAlberoPerEntitaOrganizzativa(@Param("id") long id, @Param("date") LocalDate date, @Param("tipo") Long tipo);
 
   @RequestLine("GET /ace/v1/gerarchia/{id}")
   GerarchiaWebDto getGerarchiaById(@Param("id") long id);
