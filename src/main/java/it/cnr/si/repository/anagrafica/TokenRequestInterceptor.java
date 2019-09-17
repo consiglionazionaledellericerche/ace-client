@@ -45,7 +45,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     @Override
     public void apply(RequestTemplate requestTemplate) {
 
-        if(isExpired()) {
+        if(isExpiringOrExpired()) {
             try {
                 token = authService.getRefreshedToken(token.getRefresh_token());
                 bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
@@ -63,7 +63,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
         requestTemplate.header("Authorization", "Bearer " + token.getAccess_token());
     }
 
-    private boolean isExpired() {
+    private boolean isExpiringOrExpired() {
         Date fiveSecondsInTheFuture = new Date();
         fiveSecondsInTheFuture.setTime(fiveSecondsInTheFuture.getTime() + 5000);
         return bestBefore.before(fiveSecondsInTheFuture);
