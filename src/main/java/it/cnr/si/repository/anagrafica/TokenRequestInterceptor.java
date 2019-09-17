@@ -64,7 +64,10 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     }
 
     private boolean isExpired() {
-        return bestBefore.before(new Date());
+        Date fiveSecondsInTheFuture = new Date();
+        fiveSecondsInTheFuture.setTime(fiveSecondsInTheFuture.getTime() + 5000);
+        return bestBefore.before(fiveSecondsInTheFuture);
+
     }
 
 }
