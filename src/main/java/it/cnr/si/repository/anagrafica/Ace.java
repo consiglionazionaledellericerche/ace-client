@@ -100,4 +100,18 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/gerarchia/{id}")
   GerarchiaWebDto getGerarchiaById(@Param("id") long id);
+  
+
+  @RequestLine("GET /ace/v1/boss/sede?username={username}")
+  BossDto bossSedeByUsername(@Param("username") String username);
+  
+  @RequestLine("GET /ace/v1/boss/sede/direttore?username={username}")
+  BossDto bossDirettoreByUsername(@Param("username") String username);
+  
+  @RequestLine("GET /ace/v1/boss/sede/responsabile?username={username}")
+  BossDto bossSedeResponsabileByUsername(@Param("username") String username);
+  
+  @RequestLine("GET /ace/v1/boss/utente?level={level}&username={username}")
+  BossDto bossLevelByUsername(@Param("level") int level, @Param("username") String username);
+    
 }

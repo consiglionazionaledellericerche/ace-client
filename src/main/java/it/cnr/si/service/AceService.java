@@ -3,7 +3,9 @@ package it.cnr.si.service;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import feign.Feign;
+import feign.Param;
 import feign.RequestInterceptor;
+import feign.RequestLine;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
@@ -13,6 +15,7 @@ import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
+import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.scritture.EntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.RuoloPersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
@@ -294,5 +297,22 @@ public class AceService {
   public RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto) {
     return ace.associaRuoloPersona(dto);
   }
+  
+  
+  public BossDto bossSedeByUsername(String username) {
+	    return ace.bossSedeByUsername(username);
+	  }
+  
+  public BossDto bossDirettoreByUsername(String username) {
+	    return ace.bossDirettoreByUsername(username);
+	  }
+  
+  public BossDto bossSedeResponsabileByUsername(String username) {
+	    return ace.bossSedeResponsabileByUsername(username);
+	  }
+  
+  public BossDto bossLevelByUsername(int level, String username) {
+	    return ace.bossLevelByUsername(level, username);
+	  }
 
 }
