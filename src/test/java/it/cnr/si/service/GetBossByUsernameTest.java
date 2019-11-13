@@ -27,20 +27,20 @@ public class GetBossByUsernameTest {
 		Integer level = 0;
 
 		BossDto direttore = aceService.bossDirettoreByUsername(username);
-		Assert.notNull(direttore);
+		Assert.notNull(direttore, "Lo Username del direttore risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/sede/direttore?username={}: {}", username, direttore.getUsername());
 
 		BossDto bossSede = aceService.bossSedeByUsername(username);
-		Assert.notNull(bossSede);
+		Assert.notNull(bossSede, "Lo Username del bossSede risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/sede?username={}: {}", username, bossSede.getUsername());
 
 		BossDto responsabileSede = aceService.bossSedeResponsabileByUsername(username);
-		Assert.notNull(responsabileSede);
+		Assert.notNull(responsabileSede, "Lo Username del responsabileSede risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/sede/responsabile?{}: {}", username, responsabileSede.getUsername());
 
 		for (level = 0; level < 3; level ++) {
 			BossDto bossLivello = aceService.bossLevelByUsername(level, username);
-			Assert.notNull(bossLivello);
+			Assert.notNull(bossLivello, "Lo Username del bossLivello risulta null");
 			log.info("Effettuata la GET /ace/v1/boss/utente?level={}&username={}: {}", level, username, bossLivello.getUsername());
 		}        
 	}
