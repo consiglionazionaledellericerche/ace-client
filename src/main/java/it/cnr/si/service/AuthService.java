@@ -7,11 +7,13 @@ import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.AuthJWT;
 import it.cnr.si.service.dto.anagrafica.AceJwt;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
 
 @Service
+@ConditionalOnProperty(name = "ace.url")
 public class AuthService {
 
     @Value("${ace.url}")
