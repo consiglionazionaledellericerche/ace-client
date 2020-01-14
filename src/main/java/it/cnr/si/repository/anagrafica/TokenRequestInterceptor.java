@@ -33,6 +33,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     private Date bestBefore;
 
     private static final int SEC = 1000;
+    private static final int DELTA = 1 * SEC; // grace period
 
     @PostConstruct
     public void init() {
@@ -41,7 +42,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
 
     private void login() {
         token = authService.getToken(username, password);
-        bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
+        bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC - DELTA);
     }
 
     @Override
