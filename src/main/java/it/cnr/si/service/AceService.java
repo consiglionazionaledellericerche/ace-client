@@ -2,13 +2,12 @@ package it.cnr.si.service;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import feign.Feign;
-import feign.Param;
-import feign.RequestInterceptor;
-import feign.RequestLine;
+import feign.*;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
+import it.cnr.si.repository.anagrafica.AuthenticationOnlyErrorDecoder;
+import it.cnr.si.repository.anagrafica.ReauthenticateRetryer;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
@@ -25,6 +24,7 @@ import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
@@ -43,6 +43,10 @@ public class AceService {
 
   @Autowired
   private RequestInterceptor tokenRequestInterceptor;
+  @Autowired
+  private AuthenticationOnlyErrorDecoder authenticationOnlyErrorDecoder;
+  @Autowired
+  private ReauthenticateRetryer reauthenticateRetryer;
 
   @Autowired
   private AuthService authService;
@@ -61,11 +65,14 @@ public class AceService {
     Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
 
     ace = Feign.builder()
-            .requestInterceptor(tokenRequestInterceptor)
+//            .logger(new Logger.JavaLogger())
+//            .logLevel(Logger.Level.FULL)
             .decoder(new GsonDecoder(gsonParser))
             .encoder(new GsonEncoder(gsonParser))
+            .requestInterceptor(tokenRequestInterceptor)
+            .errorDecoder(authenticationOnlyErrorDecoder)
+            .retryer(reauthenticateRetryer)
             .target(Ace.class, baseUrl);
-
   }
 
   public PersonaWebDto getPersonaByUsername(String username) {

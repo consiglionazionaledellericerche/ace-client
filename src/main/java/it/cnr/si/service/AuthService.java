@@ -1,6 +1,7 @@
 package it.cnr.si.service;
 
 import feign.Feign;
+import feign.Logger;
 import feign.form.FormEncoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
@@ -23,6 +24,8 @@ public class AuthService {
     @PostConstruct
     private void init() {
         authJWT = Feign.builder()
+//            .logger(new Logger.JavaLogger())
+//            .logLevel(Logger.Level.FULL)
             .decoder(new GsonDecoder())
             .encoder(new FormEncoder(new GsonEncoder()))
             .target(AuthJWT.class, baseUrl);
