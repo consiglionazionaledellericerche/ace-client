@@ -50,6 +50,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
         login();
     }
 
+    // friendly per poter loggare da ReauthenticateRetryer
     void login() {
         token = authService.getToken(username, password);
         bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);

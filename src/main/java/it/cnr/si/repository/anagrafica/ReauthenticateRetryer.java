@@ -10,12 +10,7 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "ace.url")
 public class ReauthenticateRetryer extends Retryer.Default {
 
-    @Autowired
     private TokenRequestInterceptor tokenRequestInterceptor;
-
-    public ReauthenticateRetryer() {
-        super();
-    }
 
     public ReauthenticateRetryer(TokenRequestInterceptor tokenRequestInterceptor) {
         super();
