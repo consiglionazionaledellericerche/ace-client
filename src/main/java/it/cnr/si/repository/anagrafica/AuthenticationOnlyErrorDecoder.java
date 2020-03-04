@@ -10,13 +10,15 @@ import org.springframework.stereotype.Component;
 @ConditionalOnProperty(name = "ace.url")
 public class AuthenticationOnlyErrorDecoder implements ErrorDecoder {
 
+    private ErrorDecoder inner = new ErrorDecoder.Default();
+
     public Exception decode(String methodKey, Response response) {
         if (response.status() == 401) {
             throw new RetryableAuthenticationException(
                     "Authentication expired",
                     null);
         } else {
-            return new RuntimeException("error");
+            return inner.decode(methodKey, response);
         }
     }
 }
