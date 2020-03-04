@@ -22,6 +22,16 @@ test:
     - mvn -B clean compile sonar:sonar -Dsonar.host.url=http://sonar.si.cnr.it test package -fae -Dace.password=$ACE_PASSWORD
   allow_failure: true
 
+maven-deploy-tag:
+  stage: deploy
+  image: maven:alpine
+  script: "mvn clean deploy $MAVEN_CLI_OPTS -Pprod -DskipTests"
+  artifacts:
+    paths:
+      - sigla-web/target/sigla-thorntail.jar
+  only:
+    - tags
+
 perform-maven-release-maven-central:
   stage: release
   image: maven:alpine
