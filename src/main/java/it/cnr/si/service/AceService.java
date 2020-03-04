@@ -87,6 +87,10 @@ public class AceService {
     return ace.getUtente(username);
   }
 
+  public PageDto<UtenteDto> searchUtenti(Map<String, ?> query) {
+    return ace.getUtenti(query);
+  }
+
   public PersonaWebDto personaByUsername(String username) {
     return ace.personaByUsername(username);
   }

@@ -67,6 +67,9 @@ public interface Ace {
   @RequestLine("GET /ace/v1/utente/{username}")
   UtenteDto getUtente(@Param("username") String username);
 
+  @RequestLine("GET /ace/v1/utente")
+  PageDto<UtenteDto> getUtenti(@QueryMap Map<String, ?> query);
+
   @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
   ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);
 
@@ -100,7 +103,6 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/gerarchia/{id}")
   GerarchiaWebDto getGerarchiaById(@Param("id") long id);
-  
 
   @RequestLine("GET /ace/v1/boss/sede?username={username}")
   BossDto bossSedeByUsername(@Param("username") String username);
