@@ -21,6 +21,7 @@ import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -37,6 +38,8 @@ import java.util.stream.Collectors;
 @Service
 @ConditionalOnProperty(name = "ace.url")
 public class AceService {
+
+  private final org.slf4j.Logger log = LoggerFactory.getLogger(AceService.class);
 
   @Value("${ace.url}")
   private String baseUrl;
@@ -63,6 +66,8 @@ public class AceService {
             .setInstantFormatter(formatter);
 
     Gson gsonParser = new GsonBuilder().registerTypeAdapterFactory(typeAdapterFactory).create();
+
+    log.info("Building AceService connection with {}", baseUrl);
 
     ace = Feign.builder()
 //            .logger(new Logger.JavaLogger())
