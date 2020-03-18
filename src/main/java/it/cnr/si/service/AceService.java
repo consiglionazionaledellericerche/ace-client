@@ -11,14 +11,11 @@ import it.cnr.si.repository.anagrafica.ReauthenticateRetryer;
 import it.cnr.si.repository.anagrafica.TokenRequestInterceptor;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
-import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
-import it.cnr.si.service.dto.anagrafica.scritture.EntitaOrganizzativaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.RuoloPersonaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.TipoEntitaOrganizzativaDto;
-import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
+import it.cnr.si.service.dto.anagrafica.scritture.*;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.slf4j.LoggerFactory;
@@ -94,6 +91,10 @@ public class AceService {
 
   public PageDto<UtenteDto> searchUtenti(Map<String, ?> query) {
     return ace.getUtenti(query);
+  }
+
+  public Select2Dto<PersonaWebDto> selectPerson(String term) {
+    return ace.selectPerson(term);
   }
 
   public PersonaWebDto personaByUsername(String username) {

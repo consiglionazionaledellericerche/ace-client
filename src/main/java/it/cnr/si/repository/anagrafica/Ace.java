@@ -7,6 +7,7 @@ import feign.RequestLine;
 import feign.Response;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.*;
 
@@ -31,6 +32,9 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/persona/find")
   List<PersonaWebDto> find(@QueryMap Map<String, ?> query);
+
+  @RequestLine("GET /ace/v1/persona/select2?term={term}")
+  Select2Dto<PersonaWebDto> selectPerson(@Param("term") String term);
 
   @RequestLine("POST /ace/v1/persona/create")
   PersonaWebDto savePersona(PersonaDto personaDto);

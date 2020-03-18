@@ -2,6 +2,10 @@ package it.cnr.si.service;
 
 import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
+import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
+import it.cnr.si.service.dto.anagrafica.base.Select2Item;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import static org.junit.Assert.*;
 import org.junit.Test;
@@ -13,6 +17,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
@@ -36,4 +41,23 @@ public class UtentiTest {
                 u -> u.getUsername().equals("app.scrivaniadigitale")
         ));
     }
+
+    @Test
+    public void testSelectUtenti() {
+
+        final Select2Dto<PersonaWebDto> persons = aceService.selectPerson("spas");
+
+        assertNotEquals(0, persons.results.size());
+
+        assertTrue( persons.results
+                .stream()
+                .map(Select2Item::getEntity)
+                .filter(PersonaWebDto.class::isInstance)
+                .map(PersonaWebDto.class::cast)
+                .anyMatch(u -> {
+                    return Optional.ofNullable(u.getUsername()).filter(s -> s.equals("marco.spasiano")).isPresent();
+                }
+        ));
+    }
+
 }
