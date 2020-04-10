@@ -334,4 +334,7 @@ public class AceService {
 	    return ace.bossLevelByUsername(level, username);
 	  }
 
+  public BossDto bossFirmatarioByUsername(String username) {
+    return ace.bossFirmatarioByUsername(username);
+  }
 }
