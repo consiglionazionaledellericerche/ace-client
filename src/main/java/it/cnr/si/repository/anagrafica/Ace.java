@@ -69,6 +69,9 @@ public interface Ace {
   ArrayList<RuoloUtenteWebDto> ruoloUtente(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/utente/{username}")
+  UtenteDto getUtente(@Param("username") Integer username);
+  
+  @RequestLine("GET /ace/v1/utente/{username}")
   UtenteDto getUtente(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/utente")

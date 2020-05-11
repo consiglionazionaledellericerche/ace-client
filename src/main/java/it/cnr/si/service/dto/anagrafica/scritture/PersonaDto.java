@@ -17,7 +17,9 @@ public class PersonaDto extends MutableDto {
   private String sesso;
   private LocalDate dataNascita;
   private String codiceFiscale;
+  @Deprecated
   private String username;
+  private Integer utente;
   private TipoContratto tipoContratto;
   private LocalDate dataCessazione;
   private LocalDate dataPrevistaCessazione;
