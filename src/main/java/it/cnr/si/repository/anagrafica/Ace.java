@@ -113,16 +113,19 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/boss/sede?username={username}")
   BossDto bossSedeByUsername(@Param("username") String username);
-  
+
   @RequestLine("GET /ace/v1/boss/sede/direttore?username={username}")
   BossDto bossDirettoreByUsername(@Param("username") String username);
-  
+
   @RequestLine("GET /ace/v1/boss/sede/responsabile?username={username}")
   BossDto bossSedeResponsabileByUsername(@Param("username") String username);
-  
+
   @RequestLine("GET /ace/v1/boss/utente?level={level}&username={username}")
   BossDto bossLevelByUsername(@Param("level") int level, @Param("username") String username);
 
   @RequestLine("GET /ace/v1/boss/firmatario?username={username}")
   BossDto bossFirmatarioByUsername(@Param("username") String username);
+
+  @RequestLine("GET /ace/v1/boss/uo/firmatario?username={username}")
+  BossDto bossFirmatarioUoByUsername(@Param("username") String username);
 }

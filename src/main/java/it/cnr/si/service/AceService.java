@@ -341,4 +341,8 @@ public class AceService {
   public BossDto bossFirmatarioByUsername(String username) {
     return ace.bossFirmatarioByUsername(username);
   }
+
+  public BossDto bossFirmatarioUoByUsername(String username) {
+    return ace.bossFirmatarioUoByUsername(username);
+  }
 }
