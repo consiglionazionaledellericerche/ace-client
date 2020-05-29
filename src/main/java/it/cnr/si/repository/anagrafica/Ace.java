@@ -128,4 +128,11 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/boss/uo/firmatario?username={username}")
   BossDto bossFirmatarioUoByUsername(@Param("username") String username);
+
+  @RequestLine("GET /ace/v1/boss/firmatario?username={username}&dateRif={dateRif}")
+  BossDto bossFirmatarioByUsername(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
+
+  @RequestLine("GET /ace/v1/boss/uo/firmatario?username={username}&dateRif={dateRif}")
+  BossDto bossFirmatarioUoByUsername(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
+
 }

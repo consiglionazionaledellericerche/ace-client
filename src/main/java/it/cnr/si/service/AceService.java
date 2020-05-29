@@ -345,4 +345,13 @@ public class AceService {
   public BossDto bossFirmatarioUoByUsername(String username) {
     return ace.bossFirmatarioUoByUsername(username);
   }
+
+  public BossDto bossFirmatarioByUsername(String username, LocalDate dateRif) {
+    return ace.bossFirmatarioByUsername(username, dateRif);
+  }
+
+  public BossDto bossFirmatarioUoByUsername(String username, LocalDate dateRif) {
+    return ace.bossFirmatarioUoByUsername(username, dateRif);
+  }
+
 }
