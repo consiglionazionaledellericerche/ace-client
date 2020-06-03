@@ -152,6 +152,10 @@ public class AceService {
     return ace.ruoliAttivi(username);
   }
 
+  public List<BossDto> ruoliEoAttivi(String username) {
+    return ace.ruoliEoAttivi(username);
+  }
+
   public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
     return ace.utentiInRuoloEo(idRuolo, idEo);
   }

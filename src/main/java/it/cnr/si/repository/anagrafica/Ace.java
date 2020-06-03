@@ -62,6 +62,9 @@ public interface Ace {
   @RequestLine("GET /ace/v1/ruolo/ruoliattivi/{username}")
   List<RuoloWebDto> ruoliAttivi(@Param("username") String username);
 
+  @RequestLine("GET /ace/v1/ruolo/ruoliattivi/eo/{username}")
+  List<BossDto> ruoliEoAttivi(@Param("username") String username);
+
   @RequestLine("GET /ace/v1/entitaorganizzativa")
   PageDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(@QueryMap Map<String, ?> query);
 
