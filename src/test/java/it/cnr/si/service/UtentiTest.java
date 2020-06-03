@@ -55,7 +55,7 @@ public class UtentiTest {
                 .filter(PersonaWebDto.class::isInstance)
                 .map(PersonaWebDto.class::cast)
                 .anyMatch(u -> {
-                    return Optional.ofNullable(u.getUsername()).filter(s -> s.equals("marco.spasiano")).isPresent();
+                    return Optional.ofNullable(u.getCognome()).map(String::toLowerCase).filter(s -> s.equals("spasiano")).isPresent();
                 }
         ));
     }
