@@ -20,6 +20,7 @@ public class BossDto extends RuoloBaseCommonDto {
 	private String email;
 	private String denominazioneEO;
 	private String siglaEO;
+	private String siglaTipoEO;
 	private String siglaRuolo;
 	private String descrRuolo;
 }
