@@ -358,4 +358,7 @@ public class AceService {
     return ace.bossFirmatarioUoByUsername(username, dateRif);
   }
 
+  public List<TipoGerarchiaDto> tipiGerarchiaAppartenenza(Integer id) {
+    return ace.tipiGerarchiaAppartenenza(id);
+  }
 }

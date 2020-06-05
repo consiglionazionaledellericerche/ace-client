@@ -97,6 +97,15 @@ public interface Ace {
   PageDto<TipoEntitaOrganizzativaDto> tipiEntitaOrganizzativa(@QueryMap Map<String, ?> query);
 
   /**
+   * Restituisce la lista dei tipi gerarchia alla quale appartiene la Unità Organizzativa
+   *
+   * @param id - Identificativo Entità Organizzativa
+   * @return Lista dei tipi gerarchia
+   */
+  @RequestLine("GET /ace/v1/entitaorganizzativa/tipiGerarchia")
+  List<TipoGerarchiaDto> tipiGerarchiaAppartenenza(@RequestParam(required = true) int id);
+
+  /**
    * Restituisce l'intero albero di una gerachia alla data richiesta.
    *
    * @param query tipo: int; dateRif: LocalDate;
@@ -137,5 +146,4 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/boss/uo/firmatario?username={username}&dateRif={dateRif}")
   BossDto bossFirmatarioUoByUsername(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
-
 }
