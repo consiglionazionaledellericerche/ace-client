@@ -102,8 +102,8 @@ public interface Ace {
    * @param id - Identificativo Entità Organizzativa
    * @return Lista dei tipi gerarchia
    */
-  @RequestLine("GET /ace/v1/entitaorganizzativa/tipiGerarchia")
-  List<TipoGerarchiaDto> tipiGerarchiaAppartenenza(@RequestParam(required = true) int id);
+  @RequestLine("GET /ace/v1/entitaorganizzativa/tipiGerarchia?id={id}")
+  List<TipoGerarchiaDto> tipiGerarchiaAppartenenza(@Param("id") long id);
 
   /**
    * Restituisce l'intero albero di una gerachia alla data richiesta.
