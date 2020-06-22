@@ -41,10 +41,12 @@ public class RuoloPersonaTest {
         log.info("Utenti nel ruolo: {}", utentiInRuoloCnr);
 
         Assert.notEmpty(utentiInRuoloCnr);
-
-
-
-
     }
 
+    @Test
+    public void testRuoliEoAttivi() {
+        Assert.isTrue(aceService.ruoliEoAttivi("valerio.diego")
+                .stream()
+                .findAny().isPresent(), "Ruoli not found!");
+    }
 }

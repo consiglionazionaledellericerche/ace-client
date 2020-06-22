@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
 /**
@@ -19,6 +20,6 @@ import java.time.ZonedDateTime;
 public class MutableDto extends BaseDto {
 
   private String utenteUva;
-  private ZonedDateTime dataUva;
+  private LocalDateTime dataUva;
 
 }
