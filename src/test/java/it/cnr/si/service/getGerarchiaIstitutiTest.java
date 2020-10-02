@@ -148,7 +148,7 @@ public class getGerarchiaIstitutiTest {
 
         List<NodeDto> roots = aceService.getGerarchiaScientifica();
 
-        NodeDto istituto = roots.get(2).getChildren().get(3);
+        NodeDto istituto = roots.stream().filter(el->el.entitaOrganizzativa.getSigla().equals("DISBA")).findFirst().get().getChildren().get(3);
 
         Optional<NodeDto> first = istituto.getChildren()
                 .stream()
