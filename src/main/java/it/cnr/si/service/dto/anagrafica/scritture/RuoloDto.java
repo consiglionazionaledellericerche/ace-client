@@ -8,7 +8,7 @@ import lombok.Setter;
 @Setter
 public class RuoloDto extends RuoloCommonDto {
 
-  private Integer[] contesti = {};
+  private Integer contesto;
   private Integer[] tipiEntitaOrganizzativa = {};
 
 }
