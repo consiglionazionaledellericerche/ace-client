@@ -12,7 +12,7 @@ import java.util.Set;
 public class RuoloWebDto extends RuoloCommonDto {
 
   private Set<RuoloWebDto> figli;
-  private Set<ContestoWebDto> contesti;
+  private ContestoWebDto contesto;
   private Set<TipoEntitaOrganizzativaDto> tipiEntitaOrganizzativa;
 
 }

@@ -1,6 +1,7 @@
 package it.cnr.si.service;
 
 import it.cnr.si.AceClientConfiguration;
+import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 
 import org.junit.Test;
@@ -24,24 +25,11 @@ public class GetBossByUsernameTest {
 	@Test
 	public void getbossDirettoreByUsernameTest() {
 		String username = "roberta.angelini";
+		TipoAppartenenza tipoAppartenenza = TipoAppartenenza.SEDE;
 		Integer level = 0;
 
-		BossDto direttore = aceService.bossDirettoreByUsername(username);
-		Assert.notNull(direttore, "Lo Username del direttore risulta null");
-		log.info("Effettuata la GET /ace/v1/boss/sede/direttore?username={}: {}", username, direttore.getUsername());
-
-		BossDto bossSede = aceService.bossSedeByUsername(username);
-		Assert.notNull(bossSede, "Lo Username del bossSede risulta null");
-		log.info("Effettuata la GET /ace/v1/boss/sede?username={}: {}", username, bossSede.getUsername());
-
-		BossDto responsabileSede = aceService.bossSedeResponsabileByUsername(username);
-		Assert.notNull(responsabileSede, "Lo Username del responsabileSede risulta null");
-		log.info("Effettuata la GET /ace/v1/boss/sede/responsabile?{}: {}", username, responsabileSede.getUsername());
-
-		for (level = 0; level < 3; level ++) {
-			BossDto bossLivello = aceService.bossLevelByUsername(level, username);
-			Assert.notNull(bossLivello, "Lo Username del bossLivello risulta null");
-			log.info("Effettuata la GET /ace/v1/boss/utente?level={}&username={}: {}", level, username, bossLivello.getUsername());
-		}        
+		BossDto boss = aceService.findResponsabileStrutturaByUsername(username);
+		Assert.notNull(boss, "Lo Username del direttore risulta null");
+		log.info("Effettuata la GET /ace/v1/boss/sede/direttore?username={}: {}", username, boss.getUtente().getUsername());
 	}
 }
