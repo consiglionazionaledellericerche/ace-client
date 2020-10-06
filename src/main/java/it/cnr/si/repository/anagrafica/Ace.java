@@ -125,24 +125,44 @@ public interface Ace {
   GerarchiaWebDto getGerarchiaById(@Param("id") long id);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username);
+  BossDto findResponsabileStruttura(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&dateRif={dateRif}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&tipoAppartenenza={tipoAppartenenza}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&siglaRuolo={siglaRuolo}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif);
 
   @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
-  BossDto findResponsabileStrutturaByUsername(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+  BossDto findResponsabileStruttura(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}")
+  BossDto findResponsabileUtente(@Param("username") String username);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&dateRif={dateRif}")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("dateRif") LocalDate dateRif);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&tipoAppartenenza={tipoAppartenenza}")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&siglaRuolo={siglaRuolo}")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif);
+
+  @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
+  BossDto findResponsabileUtente(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 }

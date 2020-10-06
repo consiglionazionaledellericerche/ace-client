@@ -329,23 +329,43 @@ public class AceService {
     return ace.tipiGerarchiaAppartenenza(id);
   }
 
-  public BossDto findResponsabileStrutturaByUsername(String username) {
-    return ace.findResponsabileStrutturaByUsername(username);
+  public BossDto findResponsabileStruttura(String username) {
+    return ace.findResponsabileStruttura(username);
   }
 
-  public BossDto findResponsabileStrutturaByUsername(String username, String siglaRuolo) {
-    return ace.findResponsabileStrutturaByUsername(username, siglaRuolo);
+  public BossDto findResponsabileStruttura(String username, String siglaRuolo) {
+    return ace.findResponsabileStruttura(username, siglaRuolo);
   }
 
-  public BossDto findResponsabileStrutturaByUsername(String username, LocalDate dateRif) {
-    return ace.findResponsabileStrutturaByUsername(username, dateRif);
+  public BossDto findResponsabileStruttura(String username, LocalDate dateRif) {
+    return ace.findResponsabileStruttura(username, dateRif);
   }
 
-  public BossDto findResponsabileStrutturaByUsername(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
-    return ace.findResponsabileStrutturaByUsername(username, dateRif, tipoAppartenenza);
+  public BossDto findResponsabileStruttura(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findResponsabileStruttura(username, dateRif, tipoAppartenenza);
   }
 
-  public BossDto findResponsabileStrutturaByUsername(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza, String siglaRuolo) {
-    return ace.findResponsabileStrutturaByUsername(username, siglaRuolo, dateRif, tipoAppartenenza);
+  public BossDto findResponsabileStruttura(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza, String siglaRuolo) {
+    return ace.findResponsabileStruttura(username, siglaRuolo, dateRif, tipoAppartenenza);
+  }
+
+  public BossDto findResponsabileUtente(String username) {
+    return ace.findResponsabileUtente(username);
+  }
+
+  public BossDto findResponsabileUtente(String username, String siglaRuolo) {
+    return ace.findResponsabileUtente(username, siglaRuolo);
+  }
+
+  public BossDto findResponsabileUtente(String username, LocalDate dateRif) {
+    return ace.findResponsabileUtente(username, dateRif);
+  }
+
+  public BossDto findResponsabileUtente(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findResponsabileUtente(username, dateRif, tipoAppartenenza);
+  }
+
+  public BossDto findResponsabileUtente(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza, String siglaRuolo) {
+    return ace.findResponsabileUtente(username, siglaRuolo, dateRif, tipoAppartenenza);
   }
 }

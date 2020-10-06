@@ -28,8 +28,12 @@ public class GetBossByUsernameTest {
 		TipoAppartenenza tipoAppartenenza = TipoAppartenenza.SEDE;
 		Integer level = 0;
 
-		BossDto boss = aceService.findResponsabileStrutturaByUsername(username);
+		BossDto boss = aceService.findResponsabileStruttura(username);
 		Assert.notNull(boss, "Lo Username del direttore risulta null");
-		log.info("Effettuata la GET /ace/v1/boss/sede/direttore?username={}: {}", username, boss.getUtente().getUsername());
+		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
+
+		boss = aceService.findResponsabileUtente(username);
+		Assert.notNull(boss, "Lo Username del direttore risulta null");
+		log.info("Effettuata la GET /ace/v1/boss/utente/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 	}
 }
