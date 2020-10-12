@@ -23,4 +23,6 @@ public class PersonaDto extends MutableDto {
   private TipoContratto tipoContratto;
   private LocalDate dataCessazione;
   private LocalDate dataPrevistaCessazione;
+  private String livello;
+  private String profilo;
 }

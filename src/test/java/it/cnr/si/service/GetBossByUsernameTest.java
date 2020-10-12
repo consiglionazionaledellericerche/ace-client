@@ -13,6 +13,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.Assert;
 
+import java.time.LocalDate;
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
 public class GetBossByUsernameTest {
@@ -26,9 +28,15 @@ public class GetBossByUsernameTest {
 	public void getbossDirettoreByUsernameTest() {
 		String username = "roberta.angelini";
 		TipoAppartenenza tipoAppartenenza = TipoAppartenenza.SEDE;
+		LocalDate dateRif = LocalDate.now();
+		String ruolo = "responsabile-struttura";
 		Integer level = 0;
 
 		BossDto boss = aceService.findResponsabileStruttura(username);
+		Assert.notNull(boss, "Lo Username del direttore risulta null");
+		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
+
+		boss = aceService.findResponsabileStruttura(username, dateRif, tipoAppartenenza, ruolo);
 		Assert.notNull(boss, "Lo Username del direttore risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 
