@@ -9,6 +9,8 @@ import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDtoForGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.slf4j.Logger;
@@ -43,7 +45,7 @@ public class getGerarchiaIstitutiTest {
         PersonaWebDto persona1 = aceService.personaById(18295);
         log.info("Effettuata la GET /ace/v1/persona/{}: {}", persona1.getId(), persona1);
 
-        PersonaWebDto persona2 = aceService.personaByUsername("daniele.murgia");
+        SimpleUtenteWebDto persona2 = aceService.getUtente("daniele.murgia");
         log.info("Effettuata la GET /ace/v1/persona/{}: {}", persona2.getUsername(), persona2);
 
         // Lista Persone paginata
@@ -123,10 +125,9 @@ public class getGerarchiaIstitutiTest {
 
     @Test
     public void getPersona() {
-        PersonaWebDto personaWebDto = aceService.personaByUsername("marcinireneusz.trycz");
+        SimplePersonaWebDto personaWebDto = aceService.getPersonaByUsername("marcinireneusz.trycz");
         assertEquals(new Integer(15502), personaWebDto.getMatricola());
     }
-
 
     @Test
     public void testGetGerarachiaIstituti() {

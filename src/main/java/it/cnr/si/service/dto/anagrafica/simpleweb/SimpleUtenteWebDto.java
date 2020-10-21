@@ -8,9 +8,12 @@ import lombok.Setter;
 @Setter
 public class SimpleUtenteWebDto implements SimpleDto {
 
+  private Integer id;
+
   private String username;
 
   private String email;
 
   private SimplePersonaWebDto persona;
+
 }

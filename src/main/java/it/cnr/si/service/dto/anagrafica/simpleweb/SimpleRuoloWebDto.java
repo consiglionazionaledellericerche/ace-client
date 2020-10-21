@@ -15,8 +15,6 @@ public class SimpleRuoloWebDto implements SimpleDto {
 
   private String descr;
 
-  private TipoRuolo tipoRuolo;
-
   private SimpleContestoWebDto contesto;
 
   private Set<SimpleRuoloWebDto> ruoliGruppoAssociati;

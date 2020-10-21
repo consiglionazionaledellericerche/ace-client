@@ -8,6 +8,8 @@ import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import static org.junit.Assert.*;
+
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,12 +34,10 @@ public class UtentiTest {
         Map<String, Object> params = new HashMap<>();
         params.put("username", "app.s");
 
-        PageDto<UtenteDto> utenteDtoPageDto = aceService.searchUtenti(params);
-        List<UtenteDto> utenti = utenteDtoPageDto.getItems();
+        List<SimpleUtenteWebDto> utenteDtoList = aceService.searchUtenti(params);
+        assertNotEquals(0, utenteDtoList.size());
 
-        assertNotEquals(0, utenti.size());
-
-        assertTrue( utenti.stream().anyMatch(
+        assertTrue( utenteDtoList.stream().anyMatch(
                 u -> u.getUsername().equals("app.scrivaniadigitale")
         ));
     }

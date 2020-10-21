@@ -8,8 +8,14 @@ import lombok.Setter;
 @Setter
 public class SimplePersonaWebDto implements SimpleDto {
 
+  private Integer id;
+
   private String nome;
 
   private String cognome;
+
+  private String codiceFiscale;
+
+  private Integer matricola;
 
 }

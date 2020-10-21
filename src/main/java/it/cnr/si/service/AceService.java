@@ -14,6 +14,10 @@ import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.*;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.slf4j.LoggerFactory;
@@ -45,9 +49,6 @@ public class AceService {
   private AuthenticationOnlyErrorDecoder authenticationOnlyErrorDecoder;
   @Autowired
   private ReauthenticateRetryer reauthenticateRetryer;
-
-  @Autowired
-  private AuthService authService;
 
   @Autowired
   private SiperService siperService;
@@ -84,32 +85,28 @@ public class AceService {
             .target(Ace.class, baseUrl);
   }
 
-  public PersonaWebDto getPersonaByUsername(String username) {
-    return ace.personaByUsername(username);
+  public SimplePersonaWebDto getPersonaByUsername(String username) {
+    return ace.personaByUsernameV2(username);
   }
 
   public PersonaWebDto personaById(int id) {
     return ace.personaById(id);
   }
 
-  public UtenteDto getUtente(String username) {
-    return ace.getUtente(username);
+  public SimpleUtenteWebDto getUtente(String username) {
+    return ace.getUtenteByUsernameV2(username);
   }
 
   public UtenteDto getUtente(Integer id) {
-    return ace.getUtente(id);
+    return ace.getUtenteById(id);
   }
 
-  public PageDto<UtenteDto> searchUtenti(Map<String, ?> query) {
+  public List<SimpleUtenteWebDto> searchUtenti(Map<String, ?> query) {
     return ace.getUtenti(query);
   }
 
   public Select2Dto<PersonaWebDto> selectPerson(String term) {
     return ace.selectPerson(term);
-  }
-
-  public PersonaWebDto personaByUsername(String username) {
-    return ace.personaByUsername(username);
   }
 
   public PageDto<PersonaWebDto> getPersone(Map<String, ?> query) {
@@ -155,7 +152,7 @@ public class AceService {
     return ace.personaEntitaOrganizzativaFind(params);
   }
 
-  public List<RuoloWebDto> ruoliAttivi(String username) {
+  public List<SimpleRuoloWebDto> ruoliAttivi(String username) {
     return ace.ruoliAttivi(username);
   }
 
@@ -163,37 +160,40 @@ public class AceService {
     return ace.ruoliEoAttivi(username);
   }
 
-  public List<PersonaWebDto> getUtentiInRuoloEo(int idRuolo, int idEo) {
-    return ace.utentiInRuoloEo(idRuolo, idEo);
+  public List<PersonaWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) {
+    Map<String, Object> params = new HashMap<>();
+
+    params.put("siglaRuolo", siglaRuolo);
+    params.put("entitaorganizzativa", idEo);
+    params.values().removeIf(Objects::isNull);
+
+    return ace.utentiInRuoloEo(params);
   }
 
-  public List<RuoloUtenteWebDto> getUtentiInRuoloCnr(int idRuolo) {
-
+  public List<BossDto> getUtentiInRuoloCnr(String siglaRuolo) {
     Map<String, Object> params = new HashMap<>();
 
     params.put("data", LocalDate.now());
-    params.put("ruolo", idRuolo);
+    params.put("ruolo", siglaRuolo);
+    params.values().removeIf(Objects::isNull);
 
-    return ace.ruoloPersonaFind(params).getItems();
+    return ace.ruoloPersonaFind(params);
   }
 
-  public ArrayList<RuoloUtenteWebDto> ruoloUtente(String persona) {
+  public ArrayList<BossDto> ruoloUtente(String persona) {
     return ace.ruoloUtente(persona);
   }
 
-  public RuoloWebDto getRuoloBySigla(String sigla) {
+  public SimpleRuoloWebDto getRuoloBySigla(String sigla) {
     return ace.ruoloBySigla(sigla);
   }
 
-  public EntitaOrganizzativaWebDto entitaOrganizzativaById(int id) {
+  public SimpleEntitaOrganizzativaWebDto entitaOrganizzativaById(int id) {
     return ace.entitaOrganizzativaById(id);
   }
 
-  public PageDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(Integer page, Integer offset,
-                                                                    String term, LocalDate data, Integer tipo) {
-
+  public List<SimpleEntitaOrganizzativaWebDto> entitaOrganizzativaFind(Integer offset, String term, LocalDate data, Integer tipo) {
     Map<String, Object> params = new HashMap<>();
-    params.put("page", page);
     params.put("offset", offset);
     params.put("term", term);
     params.put("data", data);
@@ -204,15 +204,13 @@ public class AceService {
     return ace.entitaOrganizzativaFind(params);
   }
 
-  public List<EntitaOrganizzativaWebDto> listaIstitutiAttivi() {
-
+  public List<SimpleEntitaOrganizzativaWebDto> listaIstitutiAttivi() {
     final int idIstituto = getIdTipoEo(TipiEntitaOrganizzativa.ISTITUTO);
-    return entitaOrganizzativaFind(null, null, null, LocalDate.now(), idIstituto)
-            .getItems();
+    return entitaOrganizzativaFind(null, null, LocalDate.now(), idIstituto);
   }
 
-  public List<EntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
-    return entitaOrganizzativaFind(null, null, term, null, null).getItems();
+  public List<SimpleEntitaOrganizzativaWebDto> entitaOrganizzativaFindByTerm(String term) {
+    return entitaOrganizzativaFind(null, term, null, null);
   }
 
   public List<NodeDto> getGerarchiaIstituti() {
@@ -381,7 +379,7 @@ public class AceService {
 
     //Recupero prima le informazioni da ACE
     PersonaWebDto personaWebDto = ace.personaByUsername(username);
-    UtenteDto utenteDto = ace.getUtente(username);
+    UtenteDto utenteDto = ace.getUtenteByUsername(username);
 
     //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
     if (Optional.ofNullable(personaWebDto).isPresent() || Optional.ofNullable(utenteDto).isPresent()) {

@@ -17,6 +17,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Headers({"Content-Type: application/json"})
@@ -27,6 +31,9 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/persona/{username}")
   PersonaWebDto personaByUsername(@Param("username") String username);
+
+  @RequestLine("GET /ace/v2/persona/{username}")
+  SimplePersonaWebDto personaByUsernameV2(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/persona")
   PageDto<PersonaWebDto> getPersone(@QueryMap Map<String, ?> query);
@@ -60,39 +67,44 @@ public interface Ace {
   @RequestLine("GET /ace/v1/personaentitaorganizzativa/find")
   List<PersonaEntitaOrganizzativaWebDto> personaEntitaOrganizzativaFind(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v1/ruolo/ruoliattivi/{username}")
-  List<RuoloWebDto> ruoliAttivi(@Param("username") String username);
+  @RequestLine("GET /ace/v2/ruolo/ruoliattivi/{username}")
+  List<SimpleRuoloWebDto> ruoliAttivi(@Param("username") String username);
 
-  @RequestLine("GET /ace/v1/ruolo/ruoliattivi/eo/{username}")
+  @RequestLine("GET /ace/v2/ruolo/ruoliattivi/eo/{username}")
   List<BossDto> ruoliEoAttivi(@Param("username") String username);
 
-  @RequestLine("GET /ace/v1/entitaorganizzativa")
-  PageDto<EntitaOrganizzativaWebDto> entitaOrganizzativaFind(@QueryMap Map<String, ?> query);
+  @RequestLine("GET /ace/v1/entitaorganizzativa/search")
+  List<SimpleEntitaOrganizzativaWebDto> entitaOrganizzativaFind(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v1/ruoloutente/persona/{username}")
-  ArrayList<RuoloUtenteWebDto> ruoloUtente(@Param("username") String username);
+  @RequestLine("GET /ace/v2/ruoloutente/persona/{username}")
+  ArrayList<BossDto> ruoloUtente(@Param("username") String username);
 
-  @RequestLine("GET /ace/v1/utente/{username}")
-  UtenteDto getUtente(@Param("username") Integer username);
+  @RequestLine("GET /ace/v1/utente/{id}")
+  UtenteDto getUtenteById(@Param("id") Integer id);
   
   @RequestLine("GET /ace/v1/utente/{username}")
-  UtenteDto getUtente(@Param("username") String username);
+  UtenteDto getUtenteByUsername(@Param("username") String username);
 
-  @RequestLine("GET /ace/v1/utente")
-  PageDto<UtenteDto> getUtenti(@QueryMap Map<String, ?> query);
+  @RequestLine("GET /ace/v2/utente/{username}")
+  SimpleUtenteWebDto getUtenteByUsernameV2(@Param("username") String username);
 
-  @RequestLine("GET /ace/v1/ruolopersona/persone/{idRuolo}/{idEo}")
-  ArrayList<PersonaWebDto> utentiInRuoloEo(@Param("idRuolo") int idRuolo, @Param("idEo") int idEo);
+  @RequestLine("GET /ace/v1/utente/search")
+  List<SimpleUtenteWebDto> getUtenti(@QueryMap Map<String, ?> query);
 
-  // TODO questo metodo lavora sulla url ruolopersona, ma restituisce RuoloUtente e non RuoloPersona
-  @RequestLine("GET /ace/v1/ruolopersona")
-  PageDto<RuoloUtenteWebDto> ruoloPersonaFind(@QueryMap Map<String, ?> query);
+  @RequestLine("GET /ace/v1/ruolopersona/persone")
+  ArrayList<PersonaWebDto> utentiInRuoloEo(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v1/ruolo/{sigla}")
-  RuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
+  @RequestLine("GET /ace/v1/ruolopersona/search")
+  List<BossDto> ruoloPersonaFind(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v1/entitaorganizzativa/{id}")
-  EntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
+  @RequestLine("GET /ace/v2/ruolo/{sigla}")
+  SimpleRuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
+
+  @RequestLine("GET /ace/v2/ruolo/{sigla}")
+  RuoloWebDto simpleRuoloBySigla(@Param("sigla") String sigla);
+
+  @RequestLine("GET /ace/v2/entitaorganizzativa/{id}")
+  SimpleEntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
 
   @RequestLine("GET /ace/v1/tipoentitaorganizzativa")
   PageDto<TipoEntitaOrganizzativaDto> tipiEntitaOrganizzativa(@QueryMap Map<String, ?> query);

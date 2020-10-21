@@ -5,7 +5,9 @@ import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloPersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.UtenteWebDto;
+import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.slf4j.Logger;
@@ -32,10 +34,10 @@ public class RuoloPersonaTest {
     public void testGetUtentiInRuoloCnr() {
 
         int ruoloValidatoriAccordiInternazionali = 23;
-        List<String> utentiInRuoloCnr = aceService.getUtentiInRuoloCnr(23)
+        List<String> utentiInRuoloCnr = aceService.getUtentiInRuoloCnr("responsabileFirmaAcquisti")
                 .stream()
-                .map(RuoloUtenteWebDto::getUtente)
-                .map(UtenteWebDto::getUsername)
+                .map(BossDto::getUtente)
+                .map(SimpleUtenteWebDto::getUsername)
                 .collect(Collectors.toList());
 
         log.info("Utenti nel ruolo: {}", utentiInRuoloCnr);
