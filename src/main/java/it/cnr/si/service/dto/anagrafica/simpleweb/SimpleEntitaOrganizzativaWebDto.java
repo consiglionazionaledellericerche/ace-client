@@ -13,6 +13,10 @@ public class SimpleEntitaOrganizzativaWebDto implements SimpleDto {
 
     private String sigla;
 
+    private String idnsip;
+
+    private String cdsuo;
+
     private String denominazione;
 
     private SimpleTipoEntitaOrganizzativaWebDto tipo;
