@@ -164,7 +164,7 @@ public class AceService {
     Map<String, Object> params = new HashMap<>();
 
     params.put("siglaRuolo", siglaRuolo);
-    params.put("entitaorganizzativa", idEo);
+    params.put("idEntitaorganizzativa", idEo);
     params.values().removeIf(Objects::isNull);
 
     return ace.utentiInRuoloEo(params);
