@@ -31,14 +31,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 public class UserInfoTest {
 
     @Autowired
-    private AceService aceService;
+    private SiperService siperService;
 
     @Test
     public void testUserInfo() {
 
         String username = "roberta.angelini";
 
-        UserInfoDto userInfoDto = aceService.getUserInfoByUsername(username);
+        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
 
         assertTrue( userInfoDto.getCognome().equals("ANGELINI"));
         assertTrue( userInfoDto.getNome().equals("ROBERTA"));
@@ -51,7 +51,7 @@ public class UserInfoTest {
         String username = "pinco.pallino";
         UserInfoDto userInfoDto = null;
         try {
-            userInfoDto = aceService.getUserInfoByUsername(username);
+            userInfoDto = siperService.getUserInfoByUsername(username);
         } catch (FeignException e) {
             assertTrue( e.getMessage().contains("status 404"));
         }

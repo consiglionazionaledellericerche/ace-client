@@ -50,15 +50,7 @@ public class AceService {
   @Autowired
   private ReauthenticateRetryer reauthenticateRetryer;
 
-  @Autowired
-  private SiperService siperService;
-
   private Ace ace;
-
-  @Autowired
-  public AceService(SiperService siperService) {
-    this.siperService = siperService;
-  }
 
   @PostConstruct
   public void init() {
@@ -85,6 +77,10 @@ public class AceService {
             .target(Ace.class, baseUrl);
   }
 
+  protected PersonaWebDto getPersonaWebDtoByUsername(String username) {
+    return ace.personaByUsername(username);
+  }
+
   public SimplePersonaWebDto getPersonaByUsername(String username) {
     return ace.personaByUsernameV2(username);
   }
@@ -95,6 +91,10 @@ public class AceService {
 
   public SimpleUtenteWebDto getUtente(String username) {
     return ace.getUtenteByUsernameV2(username);
+  }
+
+  protected UtenteDto getUtenteDtoByUsername(String username) {
+    return ace.getUtenteByUsername(username);
   }
 
   public UtenteDto getUtente(Integer id) {
@@ -372,72 +372,6 @@ public class AceService {
 
   public BossDto findResponsabileUtente(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza, String siglaRuolo) {
     return ace.findResponsabileUtente(username, siglaRuolo, dateRif, tipoAppartenenza);
-  }
-
-  public UserInfoDto getUserInfoByUsername(String username) {
-    UserInfoDto userInfoDto = new UserInfoDto();
-
-    //Recupero prima le informazioni da ACE
-    PersonaWebDto personaWebDto = ace.personaByUsername(username);
-    UtenteDto utenteDto = ace.getUtenteByUsername(username);
-
-    //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
-    if (Optional.ofNullable(personaWebDto).isPresent() || Optional.ofNullable(utenteDto).isPresent()) {
-      //Dati recuperati da Persona di ACE
-      if (personaWebDto.getSede() != null) {
-        userInfoDto.setCodice_sede(personaWebDto.getSede().getIdnsip());
-        userInfoDto.setSigla_sede(personaWebDto.getSede().getSigla());
-        userInfoDto.setStruttura_appartenenza(personaWebDto.getSede().getDenominazione());
-
-        if (personaWebDto.getSede().getIndirizzoPrincipale() != null) {
-          userInfoDto.setCitta_sede(personaWebDto.getSede().getIndirizzoPrincipale().getComune() + " (" +
-                  personaWebDto.getSede().getIndirizzoPrincipale().getSiglaProvincia() + ") CAP " +
-                  personaWebDto.getSede().getIndirizzoPrincipale().getCap());
-
-        }
-        userInfoDto.setCodice_uo(personaWebDto.getSede().getCdsuo());
-      }
-
-      userInfoDto.setLivello_profilo(personaWebDto.getLivello());
-      userInfoDto.setMatricola(personaWebDto.getMatricola());
-      userInfoDto.setNome(personaWebDto.getNome());
-      userInfoDto.setCognome(personaWebDto.getCognome());
-      userInfoDto.setCodice_fiscale(personaWebDto.getCodiceFiscale());
-      userInfoDto.setSesso(personaWebDto.getSesso());
-
-      DateTimeFormatter dateFormatter = DateTimeFormatter
-              .ofPattern("yyyy-MM-dd", Locale.ITALIAN)
-              .withZone(ZoneId.of("Europe/Rome"));
-
-      userInfoDto.setData_nascita(personaWebDto.getDataNascita().format(dateFormatter));
-
-      //Dati recuperati da Utente di ACE
-      userInfoDto.setUid(utenteDto.getUsername());
-      userInfoDto.setEmail_comunicazioni(utenteDto.getEmail());
-
-      //Aggiorno le ultime informazioni con quelle presenti in SIPER
-      UserInfoDto userInfoDtoSiper = siperService.getUserInfo(username);
-
-      userInfoDto.setComune_nascita(userInfoDtoSiper.getComune_nascita());
-      userInfoDto.setProvincia_nascita(userInfoDtoSiper.getProvincia_nascita());
-      userInfoDto.setNazione_nascita(userInfoDtoSiper.getNazione_nascita());
-      userInfoDto.setFl_cittadino_italiano(userInfoDtoSiper.getFl_cittadino_italiano());
-      userInfoDto.setIndirizzo_residenza(userInfoDtoSiper.getIndirizzo_residenza());
-      userInfoDto.setNum_civico_residenza(userInfoDtoSiper.getNum_civico_residenza());
-      userInfoDto.setCap_residenza(userInfoDtoSiper.getCap_residenza());
-      userInfoDto.setComune_residenza(userInfoDtoSiper.getComune_residenza());
-      userInfoDto.setProvincia_residenza(userInfoDtoSiper.getProvincia_residenza());
-      userInfoDto.setNazione_residenza(userInfoDtoSiper.getNazione_residenza());
-      userInfoDto.setIndirizzo_comunicazioni(userInfoDtoSiper.getIndirizzo_comunicazioni());
-      userInfoDto.setNum_civico_comunicazioni(userInfoDtoSiper.getNum_civico_comunicazioni());
-      userInfoDto.setCap_comunicazioni(userInfoDtoSiper.getCap_comunicazioni());
-      userInfoDto.setComune_comunicazioni(userInfoDtoSiper.getComune_comunicazioni());
-      userInfoDto.setProvincia_comunicazioni(userInfoDtoSiper.getProvincia_comunicazioni());
-      userInfoDto.setNazione_comunicazioni(userInfoDtoSiper.getNazione_comunicazioni());
-      userInfoDto.setTelefono_comunicazioni(userInfoDtoSiper.getTelefono_comunicazioni());
-      userInfoDto.setProfilo(userInfoDtoSiper.getProfilo());
-    }
-    return userInfoDto;
   }
 
   public BossDto findPersoneIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
