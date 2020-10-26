@@ -134,6 +134,7 @@ public class SiperService {
             userInfoDto.setNazione_comunicazioni(userInfoDtoSiper.getNazione_comunicazioni());
             userInfoDto.setTelefono_comunicazioni(userInfoDtoSiper.getTelefono_comunicazioni());
             userInfoDto.setProfilo(userInfoDtoSiper.getProfilo());
+            userInfoDto.setUid(userInfoDtoSiper.getUid());
         }
         return userInfoDto;
     }
