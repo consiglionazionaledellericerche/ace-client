@@ -11,6 +11,8 @@ import java.util.Set;
 @Setter
 public class SimpleRuoloWebDto implements SimpleDto {
 
+  private Integer id;
+
   private String sigla;
 
   private String descr;
