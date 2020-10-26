@@ -11,6 +11,7 @@ import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
 import it.cnr.si.service.dto.anagrafica.enums.TipiEntitaOrganizzativa;
+import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.*;
@@ -214,8 +215,7 @@ public class AceService {
   }
 
   public List<NodeDto> getGerarchiaIstituti() {
-
-    final int tipoGerarchia = 1;
+    final int tipoGerarchia = ace.tipoGerarchiaBySigla(TipiGerarchia.STRUTTURA_SCIENTIFICA.getSigla()).getId();
     Map<String, Object> queryParams = new HashMap<>();
     queryParams.put("tipo", tipoGerarchia);
 
@@ -238,7 +238,7 @@ public class AceService {
 
   public List<NodeDto> getGerarchiaUffici() {
 
-    final int tipoGerarchia = 2;
+    final int tipoGerarchia = ace.tipoGerarchiaBySigla(TipiGerarchia.AMMINISTRAZIONE_CENTRALE.getSigla()).getId();
     Map<String, Object> queryParams = new HashMap<>();
     queryParams.put("tipo", tipoGerarchia);
 
@@ -246,7 +246,7 @@ public class AceService {
   }
 
   public List<NodeDto> getGerarchiaScientifica() {
-    final int tipoGerarchia = 1;
+    final int tipoGerarchia = ace.tipoGerarchiaBySigla(TipiGerarchia.STRUTTURA_SCIENTIFICA.getSigla()).getId();
     Map<String, Object> queryParams = new HashMap<>();
     queryParams.put("tipo", tipoGerarchia);
     return ace.getGerarchia(queryParams);

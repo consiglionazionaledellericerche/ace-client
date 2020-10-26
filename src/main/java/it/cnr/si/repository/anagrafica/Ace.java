@@ -100,6 +100,9 @@ public interface Ace {
   @RequestLine("GET /ace/v2/ruolo/{sigla}")
   SimpleRuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
 
+  @RequestLine("GET /ace/v1/tipogerarchia/{sigla}")
+  TipoGerarchiaDto tipoGerarchiaBySigla(@Param("sigla") String sigla);
+
   @RequestLine("GET /ace/v2/ruolo/{sigla}")
   RuoloWebDto simpleRuoloBySigla(@Param("sigla") String sigla);
 

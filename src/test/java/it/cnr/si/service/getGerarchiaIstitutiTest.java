@@ -130,7 +130,7 @@ public class getGerarchiaIstitutiTest {
     }
 
     @Test
-    public void testGetGerarachiaIstituti() {
+    public void testGetGerarchiaIstituti() {
 
         List<NodeDto> istituti = aceService.getGerarchiaIstituti();
 
@@ -162,7 +162,7 @@ public class getGerarchiaIstitutiTest {
     }
 
     @Test
-    public void testGetGerarachiaUffici() {
+    public void testGetGerarchiaUffici() {
 
         List<NodeDto> sedi = aceService.getGerarchiaUffici();
 

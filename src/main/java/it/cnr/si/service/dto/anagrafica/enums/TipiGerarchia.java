@@ -10,9 +10,9 @@ import lombok.Getter;
  */
 @Getter
 public enum TipiGerarchia {
-  STRUTTURA_SCIENTIFICA("Struttura Scientifica", ""),
-  AMMINISTRAZIONE_CENTRALE("Amministrazione Centrale", ""),
-  RSU("Rappresentanza Sindacale Unitaria", "");
+  STRUTTURA_SCIENTIFICA("Struttura Scientifica", "SCIENTIF"),
+  AMMINISTRAZIONE_CENTRALE("Amministrazione Centrale", "AMMCEN"),
+  RSU("Rappresentanza Sindacale Unitaria", "RSU");
 
   private final String descr;
   private final String sigla;
