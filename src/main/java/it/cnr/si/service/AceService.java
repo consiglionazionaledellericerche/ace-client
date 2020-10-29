@@ -374,7 +374,7 @@ public class AceService {
     return ace.findResponsabileUtente(username, siglaRuolo, dateRif, tipoAppartenenza);
   }
 
-  public BossDto findPersoneIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+  public List<PersonaWebDto> findPersoneIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
     return ace.findPersoneIstituto(cdsuo, dateRif, tipoAppartenenza);
   }
 }
