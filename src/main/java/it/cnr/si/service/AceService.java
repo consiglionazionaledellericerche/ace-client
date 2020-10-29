@@ -175,7 +175,7 @@ public class AceService {
     Map<String, Object> params = new HashMap<>();
 
     params.put("data", LocalDate.now());
-    params.put("ruolo", siglaRuolo);
+    params.put("siglaRuolo", siglaRuolo);
     params.values().removeIf(Objects::isNull);
 
     return ace.ruoloPersonaFind(params);
