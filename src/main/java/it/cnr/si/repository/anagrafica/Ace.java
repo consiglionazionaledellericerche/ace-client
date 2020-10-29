@@ -181,9 +181,9 @@ public interface Ace {
   @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
   BossDto findResponsabileUtente(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
-  @RequestLine("GET /ace/v1/personaentitaorganizzativa/istituto/persone?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
-  List<PersonaWebDto> findPersoneIstituto(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+  @RequestLine("GET /ace/v1/personaentitaorganizzativa/istituto/utenti?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
+  List<SimpleUtenteWebDto> findUtentiIstituto(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
-  @RequestLine("GET /ace/v1/personaentitaorganizzativa/cdsuo/persone?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
-  List<PersonaWebDto> findPersoneCdsuo(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+  @RequestLine("GET /ace/v1/personaentitaorganizzativa/cdsuo/utenti?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
+  List<SimpleUtenteWebDto> findUtentiCdsuo(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 }

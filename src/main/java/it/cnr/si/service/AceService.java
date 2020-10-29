@@ -374,11 +374,11 @@ public class AceService {
     return ace.findResponsabileUtente(username, siglaRuolo, dateRif, tipoAppartenenza);
   }
 
-  public List<PersonaWebDto> findPersoneIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
-    return ace.findPersoneIstituto(cdsuo, dateRif, tipoAppartenenza);
+  public List<SimpleUtenteWebDto> findUtentiIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findUtentiIstituto(cdsuo, dateRif, tipoAppartenenza);
   }
 
-  public List<PersonaWebDto> findPersoneCdsuo(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
-    return ace.findPersoneCdsuo(cdsuo, dateRif, tipoAppartenenza);
+  public List<SimpleUtenteWebDto> findUtentiCdsuo(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findUtentiCdsuo(cdsuo, dateRif, tipoAppartenenza);
   }
 }
