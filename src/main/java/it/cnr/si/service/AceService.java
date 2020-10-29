@@ -181,8 +181,8 @@ public class AceService {
     return ace.ruoloPersonaFind(params);
   }
 
-  public ArrayList<BossDto> ruoloUtente(String persona) {
-    return ace.ruoloUtente(persona);
+  public ArrayList<BossDto> ruoliUtenteAttivi(String username) {
+    return ace.ruoliUtenteAttivi(username);
   }
 
   public SimpleRuoloWebDto getRuoloBySigla(String sigla) {
