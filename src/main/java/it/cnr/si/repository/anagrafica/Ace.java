@@ -183,4 +183,7 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/personaentitaorganizzativa/istituto/persone?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
   List<PersonaWebDto> findPersoneIstituto(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+
+  @RequestLine("GET /ace/v1/personaentitaorganizzativa/cdsuo/persone?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
+  List<PersonaWebDto> findPersoneCdsuo(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 }

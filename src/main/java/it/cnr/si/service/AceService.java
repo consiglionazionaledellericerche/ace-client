@@ -377,4 +377,8 @@ public class AceService {
   public List<PersonaWebDto> findPersoneIstituto(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
     return ace.findPersoneIstituto(cdsuo, dateRif, tipoAppartenenza);
   }
+
+  public List<PersonaWebDto> findPersoneCdsuo(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findPersoneCdsuo(cdsuo, dateRif, tipoAppartenenza);
+  }
 }
