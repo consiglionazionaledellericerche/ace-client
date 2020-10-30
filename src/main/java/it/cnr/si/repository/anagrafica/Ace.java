@@ -76,7 +76,7 @@ public interface Ace {
   @RequestLine("GET /ace/v1/entitaorganizzativa/search")
   List<SimpleEntitaOrganizzativaWebDto> entitaOrganizzativaFind(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v2/ruoloutente/ruoliattivi/{username}")
+  @RequestLine("GET /ace/v1/ruoloutente/ruoliattivi/{username}")
   ArrayList<BossDto> ruoliUtenteAttivi(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/utente/{id}")
