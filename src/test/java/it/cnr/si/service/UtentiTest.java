@@ -1,10 +1,12 @@
 package it.cnr.si.service;
 
+import feign.FeignException;
 import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Item;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import static org.junit.Assert.*;
@@ -20,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
@@ -60,4 +63,29 @@ public class UtentiTest {
         ));
     }
 
+    @Test
+    public void testFindUtentiIstituto() {
+        try {
+            aceService.findUtentiIstituto("ASR108", null, null);
+        } catch (FeignException e) {
+            assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data 2020-10-30"));
+        }
+
+        List<SimpleUtenteWebDto> result = aceService.findUtentiIstituto("012000", null, null);
+
+        assertTrue( !result.isEmpty());
+    }
+
+    @Test
+    public void testFindUtentiCdsuo() {
+        try {
+            aceService.findUtentiCdsuo("ASR108", null, null);
+        } catch (FeignException e) {
+            assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data 2020-10-30"));
+        }
+
+        List<SimpleUtenteWebDto> result = aceService.findUtentiCdsuo("012000", null, null);
+
+        assertTrue( !result.isEmpty());
+    }
 }

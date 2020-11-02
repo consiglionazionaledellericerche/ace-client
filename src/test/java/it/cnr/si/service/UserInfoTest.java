@@ -55,7 +55,7 @@ public class UserInfoTest {
         } catch (FeignException e) {
             assertTrue( e.getMessage().contains("status 404"));
         }
-        Assert.isNull(userInfoDto, "Lo user pinco.pallini esiste.");
+        Assert.isNull(userInfoDto, "Lo user " + username + " esiste.");
     }
 
 }

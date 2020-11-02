@@ -32,8 +32,6 @@ public class RuoloPersonaTest {
 
     @Test
     public void testGetUtentiInRuoloCnr() {
-
-        int ruoloValidatoriAccordiInternazionali = 23;
         List<String> utentiInRuoloCnr = aceService.getUtentiInRuoloCnr("responsabileFirmaAcquisti")
                 .stream()
                 .map(BossDto::getUtente)
@@ -50,5 +48,18 @@ public class RuoloPersonaTest {
         Assert.isTrue(aceService.ruoliEoAttivi("valerio.diego")
                 .stream()
                 .findAny().isPresent(), "Ruoli not found!");
+    }
+
+    @Test
+    public void testRuoliUtenteAttivi() {
+        List<String> result = aceService.ruoliUtenteAttivi("anna.penna")
+                .stream()
+                .map(BossDto::getUtente)
+                .map(SimpleUtenteWebDto::getUsername)
+                .collect(Collectors.toList());
+
+        log.info("Utenti nel ruolo: {}", result);
+
+        Assert.notEmpty(result, "Lista Vuota");
     }
 }

@@ -26,4 +26,6 @@ public class SimplePersonaWebDto implements SimpleDto {
   private LocalDate dataPrevistaCessazione;
 
   private TipoContratto tipoContratto;
+
+  private SimpleEntitaOrganizzativaWebDto sede;
 }
