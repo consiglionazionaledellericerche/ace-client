@@ -161,11 +161,11 @@ public class AceService {
     return ace.ruoliEoAttivi(username);
   }
 
-  public List<PersonaWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) {
+  public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) {
     Map<String, Object> params = new HashMap<>();
 
     params.put("siglaRuolo", siglaRuolo);
-    params.put("idEntitaorganizzativa", idEo);
+    params.put("entitaorganizzativa", idEo);
     params.values().removeIf(Objects::isNull);
 
     return ace.utentiInRuoloEo(params);

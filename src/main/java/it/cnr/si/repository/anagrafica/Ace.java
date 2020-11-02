@@ -91,8 +91,8 @@ public interface Ace {
   @RequestLine("GET /ace/v1/utente/search")
   List<SimpleUtenteWebDto> getUtenti(@QueryMap Map<String, ?> query);
 
-  @RequestLine("GET /ace/v1/ruolopersona/persone")
-  ArrayList<PersonaWebDto> utentiInRuoloEo(@QueryMap Map<String, ?> query);
+  @RequestLine("GET /ace/v1/ruoloutente/utenti")
+  List<SimpleUtenteWebDto> utentiInRuoloEo(@QueryMap Map<String, ?> query);
 
   @RequestLine("GET /ace/v1/ruolopersona/search")
   List<BossDto> ruoloPersonaFind(@QueryMap Map<String, ?> query);
@@ -102,9 +102,6 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/tipogerarchia/{sigla}")
   TipoGerarchiaDto tipoGerarchiaBySigla(@Param("sigla") String sigla);
-
-  @RequestLine("GET /ace/v2/ruolo/{sigla}")
-  RuoloWebDto simpleRuoloBySigla(@Param("sigla") String sigla);
 
   @RequestLine("GET /ace/v2/entitaorganizzativa/{id}")
   SimpleEntitaOrganizzativaWebDto entitaOrganizzativaById(@Param("id") int id);
