@@ -68,7 +68,7 @@ public class UtentiTest {
         try {
             aceService.findUtentiIstituto("ASR108", null, null);
         } catch (FeignException e) {
-            assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data 2020-10-30"));
+            assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data"));
         }
 
         List<SimpleUtenteWebDto> result = aceService.findUtentiIstituto("012000", null, null);
