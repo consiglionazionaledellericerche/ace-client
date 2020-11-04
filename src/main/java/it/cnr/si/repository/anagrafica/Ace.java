@@ -127,6 +127,9 @@ public interface Ace {
   @RequestLine("GET /ace/v1/gerarchia/tree")
   List<NodeDto> getGerarchia(@QueryMap Map<String, ?> query);
 
+  @RequestLine("GET /ace/v1/gerarchia/tree/entitaorganizzativa/all")
+  List<SimpleEntitaOrganizzativaWebDto> getAllEntitaOrganizzativeTree(@QueryMap Map<String, ?> query);
+
   @RequestLine("POST /ace/v1/ruolopersona/create")
   RuoloPersonaWebDto associaRuoloPersona(RuoloPersonaDto dto);
 

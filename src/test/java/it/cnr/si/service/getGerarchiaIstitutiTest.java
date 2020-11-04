@@ -9,6 +9,7 @@ import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.EntitaOrganizzativaWebDtoForGerarchia;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
@@ -173,6 +174,28 @@ public class getGerarchiaIstitutiTest {
                 log.info("  * {}", format(figlio.entitaOrganizzativa));
             });
         });
+
+    }
+
+    @Test
+    public void testGetGerarchiaScientifica() {
+
+        List<NodeDto> sedi = aceService.getGerarchiaScientifica();
+
+        // esempio di output degli istituti e figli
+        sedi.forEach(sede -> {
+            log.info("{}", format(sede.entitaOrganizzativa));
+            sede.children.forEach(figlio -> {
+                log.info("  * {}", format(figlio.entitaOrganizzativa));
+            });
+        });
+
+    }
+
+    @Test
+    public void getAllEntitaOrganizzativeTree() {
+        List<SimpleEntitaOrganizzativaWebDto> sedi = aceService.getAllEntitaOrganizzativeTree(TipiGerarchia.STRUTTURA_SCIENTIFICA, null);
+        sedi.stream().forEach(sede->log.info("{}", sede.getId()));
 
     }
 

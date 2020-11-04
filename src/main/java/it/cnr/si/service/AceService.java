@@ -214,6 +214,14 @@ public class AceService {
     return entitaOrganizzativaFind(null, term, null, null);
   }
 
+  public List<SimpleEntitaOrganizzativaWebDto> getAllEntitaOrganizzativeTree(TipiGerarchia tipoGerarchia, LocalDate dateRif) {
+    Map<String, Object> queryParams = new HashMap<>();
+    queryParams.put("siglaTipoGerarchia", tipoGerarchia.getSigla());
+    queryParams.put("dateRif", dateRif);
+
+    return ace.getAllEntitaOrganizzativeTree(queryParams);
+  }
+
   public List<NodeDto> getGerarchiaIstituti() {
     final int tipoGerarchia = ace.tipoGerarchiaBySigla(TipiGerarchia.STRUTTURA_SCIENTIFICA.getSigla()).getId();
     Map<String, Object> queryParams = new HashMap<>();
