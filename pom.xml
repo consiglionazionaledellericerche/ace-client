@@ -10,7 +10,7 @@
 
     <groupId>it.cnr.si</groupId>
     <artifactId>ace-client</artifactId>
-    <version>3.0.14-SNAPSHOT</version>
+    <version>3.0.15-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>
