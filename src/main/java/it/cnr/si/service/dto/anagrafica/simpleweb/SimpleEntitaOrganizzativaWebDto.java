@@ -1,6 +1,7 @@
 package it.cnr.si.service.dto.anagrafica.simpleweb;
 
 import it.cnr.si.service.dto.anagrafica.base.SimpleDto;
+import it.cnr.si.service.dto.anagrafica.letture.IndirizzoWebDto;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,4 +21,6 @@ public class SimpleEntitaOrganizzativaWebDto implements SimpleDto {
     private String denominazione;
 
     private SimpleTipoEntitaOrganizzativaWebDto tipo;
+
+    private IndirizzoWebDto indirizzoPrincipale;
 }
