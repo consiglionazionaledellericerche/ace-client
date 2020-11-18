@@ -21,15 +21,15 @@ public class AuthService {
     private String baseUrl;
     @Value("${authJWT.username}")
     private String username;
-    @Value("${authJWT.pasword}")
-    private String pasword;
+    @Value("${authJWT.password}")
+    private String password;
 
     private AuthJWT authJWT;
 
     @PostConstruct
     private void init() {
         authJWT = Feign.builder()
-                .requestInterceptor(new BasicAuthRequestInterceptor(username, pasword))
+                .requestInterceptor(new BasicAuthRequestInterceptor(username, password))
                 .decoder(new GsonDecoder())
                 .encoder(new FormEncoder(new GsonEncoder()))
                 .target(AuthJWT.class, baseUrl);
