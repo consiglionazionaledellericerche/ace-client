@@ -1,7 +1,7 @@
 package it.cnr.si.service;
 
 import feign.Feign;
-import feign.Logger;
+import feign.auth.BasicAuthRequestInterceptor;
 import feign.form.FormEncoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
@@ -19,16 +19,20 @@ public class AuthService {
 
     @Value("${ace.url}")
     private String baseUrl;
+    @Value("${authJWT.username}")
+    private String username;
+    @Value("${authJWT.pasword}")
+    private String pasword;
+
     private AuthJWT authJWT;
 
     @PostConstruct
     private void init() {
         authJWT = Feign.builder()
-//            .logger(new Logger.JavaLogger())
-//            .logLevel(Logger.Level.FULL)
-            .decoder(new GsonDecoder())
-            .encoder(new FormEncoder(new GsonEncoder()))
-            .target(AuthJWT.class, baseUrl);
+                .requestInterceptor(new BasicAuthRequestInterceptor(username, pasword))
+                .decoder(new GsonDecoder())
+                .encoder(new FormEncoder(new GsonEncoder()))
+                .target(AuthJWT.class, baseUrl);
     }
 
     public AceJwt getToken(String username, String password) {

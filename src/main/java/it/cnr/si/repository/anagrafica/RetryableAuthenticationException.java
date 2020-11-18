@@ -1,12 +1,17 @@
 package it.cnr.si.repository.anagrafica;
 
+import feign.Request;
 import feign.RetryableException;
 
 import java.util.Date;
 
 public class RetryableAuthenticationException extends RetryableException {
 
-    public RetryableAuthenticationException(String message, Date retryAfter) {
-        super(message, retryAfter);
+    public RetryableAuthenticationException(int status, String message, Request.HttpMethod httpMethod, Throwable cause, Date retryAfter, Request request) {
+        super(status, message, httpMethod, cause, retryAfter, request);
+    }
+
+    public RetryableAuthenticationException(int status, String message, Request.HttpMethod httpMethod, Date retryAfter, Request request) {
+        super(status, message, httpMethod, retryAfter, request);
     }
 }
