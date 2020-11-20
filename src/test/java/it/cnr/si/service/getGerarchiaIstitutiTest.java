@@ -32,7 +32,6 @@ import static org.junit.Assert.assertEquals;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
-@JsonTest
 public class getGerarchiaIstitutiTest {
 
     private static final Logger log = LoggerFactory.getLogger(getGerarchiaIstitutiTest.class);
