@@ -13,7 +13,6 @@ public interface AuthJWT {
     String REFRESH_TOKEN_GRANT = "refresh_token";
 
     @RequestLine("POST /authentication/auth/oauth/token")
-    @Headers("authorization: Basic YWNlOnRoaXNpc3NlY3JldA==")
     AceJwt getTokenFull(@Param("grant_type") String grantType,
                         @Param("scope") String scope,
                         @Param("username") String username,
@@ -24,7 +23,6 @@ public interface AuthJWT {
     }
 
     @RequestLine("POST /authentication/auth/oauth/token")
-    @Headers("authorization: Basic YWNlOnRoaXNpc3NlY3JldA==")
     AceJwt getRefreshedTokenFull(@Param("grant_type") String grantType,
                                  @Param("scope") String scope,
                                  @Param("refresh_token") String refreshToken);
