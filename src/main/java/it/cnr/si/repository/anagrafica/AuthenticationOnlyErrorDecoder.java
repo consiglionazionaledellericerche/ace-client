@@ -19,8 +19,12 @@ public class AuthenticationOnlyErrorDecoder implements ErrorDecoder {
     public Exception decode(String methodKey, Response response) {
         if (response.status() == 401) {
             throw new RetryableAuthenticationException(
+                    401,
                     "Authentication expired",
-                    null);
+                    null,
+                    null,
+                    null
+            );
         } else {
             return inner.decode(methodKey, response);
         }

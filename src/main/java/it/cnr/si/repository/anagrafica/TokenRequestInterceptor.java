@@ -1,31 +1,18 @@
 package it.cnr.si.repository.anagrafica;
 
-import feign.FeignException;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
-import it.cnr.si.service.dto.anagrafica.AceJwt;
 import it.cnr.si.service.AuthService;
+import it.cnr.si.service.dto.anagrafica.AceJwt;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.http.*;
-import org.springframework.http.client.ClientHttpRequestExecution;
-import org.springframework.http.client.ClientHttpRequestInterceptor;
-import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.stereotype.Component;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.client.RestTemplate;
 
 import javax.annotation.PostConstruct;
-import java.io.IOException;
-import java.net.URI;
-import java.security.SecureRandom;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
 
 @Component
 @ConditionalOnProperty(name = "ace.url")
