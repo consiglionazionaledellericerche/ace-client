@@ -7,6 +7,7 @@ import it.cnr.si.service.dto.anagrafica.letture.RuoloUtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.UtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -59,6 +60,18 @@ public class RuoloPersonaTest {
                 .collect(Collectors.toList());
 
         log.info("Utenti nel ruolo: {}", result);
+
+        Assert.notEmpty(result, "Lista Vuota");
+    }
+
+    @Test
+    public void testRuoliAttivi() {
+        List<String> result = aceService.ruoliAttivi("marco.spasiano")
+                .stream()
+                .map(SimpleRuoloWebDto::getSigla)
+                .collect(Collectors.toList());
+
+        log.info("Ruoli di marco.spasiano: {}", result);
 
         Assert.notEmpty(result, "Lista Vuota");
     }
