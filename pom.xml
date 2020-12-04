@@ -10,7 +10,7 @@
 
     <groupId>it.cnr.si</groupId>
     <artifactId>ace-client</artifactId>
-    <version>4.0.5-SNAPSHOT</version>
+    <version>4.0.5</version>
     <packaging>jar</packaging>
 
     <properties>
@@ -21,7 +21,7 @@
     <scm>
         <connection>scm:git:ssh://git@git.si.cnr.it/dev/ace-client.git</connection>
         <developerConnection>scm:git:ssh://git@git.si.cnr.it/dev/ace-client.git</developerConnection>
-        <tag>HEAD</tag>
+        <tag>4.0.5</tag>
     </scm>
 
     <dependencies>
