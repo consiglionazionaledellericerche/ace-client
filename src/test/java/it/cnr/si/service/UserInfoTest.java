@@ -53,7 +53,7 @@ public class UserInfoTest {
         try {
             userInfoDto = siperService.getUserInfoByUsername(username);
         } catch (FeignException e) {
-            assertTrue( e.getMessage().contains("[404] during [GET]"));
+            assertTrue( e.getMessage().contains("[404 Not Found] during [GET]"));
         }
         Assert.isNull(userInfoDto, "Lo user " + username + " esiste.");
     }
