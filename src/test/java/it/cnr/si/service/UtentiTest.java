@@ -99,12 +99,12 @@ public class UtentiTest {
     @Test
     public void testFindEntitaOrganizzativeStruttura() {
         try {
-            aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", null, null);
+            aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", LocalDate.now(), TipoAppartenenza.SEDE);
         } catch (FeignException e) {
             assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data 2020-10-30"));
         }
 
-        List<SimpleEntitaOrganizzativaWebDto> result = aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", null, null);
+        List<SimpleEntitaOrganizzativaWebDto> result = aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", LocalDate.now(), null);
 
         assertTrue( !result.isEmpty());
     }
