@@ -389,4 +389,8 @@ public class AceService {
   public List<SimpleUtenteWebDto> findUtentiCdsuo(String cdsuo, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
     return ace.findUtentiCdsuo(cdsuo, dateRif, tipoAppartenenza);
   }
+
+  public List<SimpleEntitaOrganizzativaWebDto> findEntitaOrganizzativeStruttura(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
+    return ace.findEntitaOrganizzativeStruttura(username, dateRif, tipoAppartenenza);
+  }
 }

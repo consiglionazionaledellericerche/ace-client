@@ -5,12 +5,14 @@ import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Item;
+import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import static org.junit.Assert.*;
 
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -18,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,6 +77,10 @@ public class UtentiTest {
         List<SimpleUtenteWebDto> result = aceService.findUtentiIstituto("012000", null, null);
 
         assertTrue( !result.isEmpty());
+
+        result = aceService.findUtentiIstituto("069000", LocalDate.now(), TipoAppartenenza.AFFERENZA_UO);
+
+        assertTrue( !result.isEmpty());
     }
 
     @Test
@@ -85,6 +92,19 @@ public class UtentiTest {
         }
 
         List<SimpleUtenteWebDto> result = aceService.findUtentiCdsuo("012000", null, null);
+
+        assertTrue( !result.isEmpty());
+    }
+
+    @Test
+    public void testFindEntitaOrganizzativeStruttura() {
+        try {
+            aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", null, null);
+        } catch (FeignException e) {
+            assertTrue( e.getMessage().contains("L'entita'' organizzativa non appartiene alla struttura scientifica in data 2020-10-30"));
+        }
+
+        List<SimpleEntitaOrganizzativaWebDto> result = aceService.findEntitaOrganizzativeStruttura("raffaele.pagano", null, null);
 
         assertTrue( !result.isEmpty());
     }
