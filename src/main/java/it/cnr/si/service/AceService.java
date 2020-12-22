@@ -15,10 +15,7 @@ import it.cnr.si.service.dto.anagrafica.enums.TipiGerarchia;
 import it.cnr.si.service.dto.anagrafica.enums.TipoAppartenenza;
 import it.cnr.si.service.dto.anagrafica.letture.*;
 import it.cnr.si.service.dto.anagrafica.scritture.*;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.*;
 import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.slf4j.LoggerFactory;
@@ -392,5 +389,9 @@ public class AceService {
 
   public List<SimpleEntitaOrganizzativaWebDto> findEntitaOrganizzativeStruttura(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza) {
     return ace.findEntitaOrganizzativeStruttura(username, dateRif, tipoAppartenenza);
+  }
+
+  public List<SimpleRuoloUtenteMigraWebDto> findRuoloUtenteByDuva(LocalDate dataFrom, String siglaContesto) {
+    return ace.findRuoloUtenteByDuva(dataFrom, siglaContesto);
   }
 }

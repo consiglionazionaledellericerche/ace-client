@@ -17,10 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleEntitaOrganizzativaWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimplePersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
-import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.*;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Headers({"Content-Type: application/json"})
@@ -189,4 +186,7 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/personaentitaorganizzativa/struttura/entitaorganizzative?username={username}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
   List<SimpleEntitaOrganizzativaWebDto> findEntitaOrganizzativeStruttura(@Param("username") String username, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+
+  @RequestLine("GET /ace/v1/migrazione/ruoloutente/byduva?dataFrom={dataFrom}&siglaContesto={siglaContesto}")
+  List<SimpleRuoloUtenteMigraWebDto> findRuoloUtenteByDuva(@Param("dataFrom") LocalDate dataFrom, @Param("siglaContesto") String siglaContesto);
 }

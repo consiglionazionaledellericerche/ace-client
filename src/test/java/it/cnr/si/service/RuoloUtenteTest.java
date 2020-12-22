@@ -2,6 +2,7 @@ package it.cnr.si.service;
 
 import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloUtenteMigraWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -12,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.Assert;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,5 +36,14 @@ public class RuoloUtenteTest {
         log.info("Utenti nel ruolo: {}", utentiInRuoloCnr);
 
         Assert.notEmpty(utentiInRuoloCnr);
+    }
+
+    @Test
+    public void testFindRuoloUtenteByDuva() {
+        List<SimpleRuoloUtenteMigraWebDto> result = aceService.findRuoloUtenteByDuva(LocalDate.now(), null)
+                .stream()
+                .collect(Collectors.toList());
+
+        Assert.isTrue(result.isEmpty(), "Lista non vuota.");
     }
 }
