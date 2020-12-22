@@ -78,7 +78,7 @@ public class UtentiTest {
 
         assertTrue( !result.isEmpty());
 
-        result = aceService.findUtentiIstituto("069000", LocalDate.now(), TipoAppartenenza.AFFERENZA_UO);
+        result = aceService.findUtentiIstituto("068000", LocalDate.now(), TipoAppartenenza.AFFERENZA_UO);
 
         assertTrue( !result.isEmpty());
     }
