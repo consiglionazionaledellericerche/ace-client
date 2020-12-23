@@ -1,6 +1,7 @@
 package it.cnr.si.service;
 
 import feign.Feign;
+import feign.FeignException;
 import feign.auth.BasicAuthRequestInterceptor;
 import feign.form.FormEncoder;
 import feign.gson.GsonDecoder;
@@ -75,9 +76,16 @@ public class SiperService {
     public UserInfoDto getUserInfoByUsername(String username) {
         UserInfoDto userInfoDto = new UserInfoDto();
 
-        //Recupero prima le informazioni da ACE
-        Optional<PersonaWebDto> optPersonaWebDto = Optional.ofNullable(aceService.getPersonaWebDtoByUsername(username));
         Optional<UtenteDto> optUtenteDto = Optional.ofNullable(aceService.getUtenteDtoByUsername(username));
+
+        //Recupero prima le informazioni da ACE
+        Optional<PersonaWebDto> optPersonaWebDto = Optional.empty();
+        try {
+            optPersonaWebDto = Optional.ofNullable(aceService.getPersonaWebDtoByUsername(username));
+        } catch (FeignException e) {
+            if (!e.getMessage().contains("[404 Not Found] during [GET]"))
+                throw e;
+        }
 
         //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
         if (optPersonaWebDto.isPresent() || optUtenteDto.isPresent()) {

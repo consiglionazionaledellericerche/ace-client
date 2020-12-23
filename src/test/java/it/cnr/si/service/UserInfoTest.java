@@ -58,4 +58,13 @@ public class UserInfoTest {
         Assert.isNull(userInfoDto, "Lo user " + username + " esiste.");
     }
 
+    @Test
+    public void testUserInfoError2() {
+        String username = "app.missioni";
+
+        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
+
+        assertTrue( userInfoDto.getCognome().equals("Missioni"));
+    }
+
 }
