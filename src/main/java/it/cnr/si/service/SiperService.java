@@ -83,7 +83,7 @@ public class SiperService {
         try {
             optPersonaWebDto = Optional.ofNullable(aceService.getPersonaWebDtoByUsername(username));
         } catch (FeignException e) {
-            if (!e.getMessage().contains("[404 Not Found] during [GET]"))
+            if (!e.getMessage().contains("[404") && !e.getMessage().contains("] during [GET]"))
                 throw e;
         }
 
