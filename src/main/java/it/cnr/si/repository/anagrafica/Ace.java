@@ -189,4 +189,31 @@ public interface Ace {
 
   @RequestLine("GET /ace/v1/migrazione/ruoloutente/byduva?dataFrom={dataFrom}&siglaContesto={siglaContesto}")
   List<SimpleRuoloUtenteMigraWebDto> findRuoloUtenteByDuva(@Param("dataFrom") LocalDate dataFrom, @Param("siglaContesto") String siglaContesto);
+
+  @RequestLine("GET /ace/v1/migrazione/personaid/{id}")
+  String getPersonaId(@Param("id") Integer matricola);
+  @RequestLine("GET /ace/v1/migrazione/personaid/codicefiscale/{id}")
+  String getPersonaId(@Param("id") String codfis);
+  @RequestLine("GET /ace/v1/migrazione/sedeid/{id}")
+  String getSedeIdByIdNsip(@Param("id") String idnsip);
+  @RequestLine("GET /ace/v1/migrazione/sedeid/cdsuo/{id}")
+  String getSedeIdByCdsUo(@Param("id") String cdsuo);
+
+  /*
+   * GESTIONE UTENTE
+   * /ace/v1/utente
+   */
+  @RequestLine("GET /ace/v1/utente/{id}")
+  UtenteWebDto getUtente(@Param("id") int id);
+  @RequestLine("GET /ace/v1/utente/{username}")
+  UtenteWebDto getUtente(@Param("username") String username);
+  @RequestLine("PUT /ace/v1/utente/update")
+  UtenteWebDto updateUtente(UtenteDto x);
+  @RequestLine("PATCH /ace/v1/utente/patch/{id}")
+  UtenteDto patchUtente(@Param("id") int id, Map<String, ?> map);
+  @RequestLine("POST /ace/v1/utente/create")
+  UtenteWebDto createUtente(UtenteDto x);
+  @RequestLine("DELETE /ace/v1/utente/delete/{id}")
+  void deleteUtente(@Param("id") int id);
+
 }

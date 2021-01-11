@@ -1,8 +1,10 @@
 package it.cnr.si.service.dto.anagrafica.scritture;
 
 import it.cnr.si.service.dto.anagrafica.base.BaseDto;
+import it.cnr.si.service.dto.anagrafica.base.MutableDto;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 /**
  * UtenteDto.
@@ -12,11 +14,12 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class UtenteDto extends BaseDto {
+@ToString
+public class UtenteDto extends MutableDto {
 
   private String username;
   private String email;
-  private PersonaDto persona;
+  private Integer persona;
   private boolean inattivo;
 
 }

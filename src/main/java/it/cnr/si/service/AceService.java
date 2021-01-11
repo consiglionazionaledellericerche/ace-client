@@ -394,4 +394,29 @@ public class AceService {
   public List<SimpleRuoloUtenteMigraWebDto> findRuoloUtenteByDuva(LocalDate dataFrom, String siglaContesto) {
     return ace.findRuoloUtenteByDuva(dataFrom, siglaContesto);
   }
+
+  public String getPersonaId(Integer matricola){
+    return ace.getPersonaId(matricola);
+  }
+  public String getPersonaId(String codfis){
+    return ace.getPersonaId(codfis);
+  }
+  public String getSedeIdByIdNsip(String idnsip) {
+    return ace.getSedeIdByIdNsip(idnsip);
+  }
+  public String getSedeIdByCdsUo(String cdsuo){
+    return ace.getSedeIdByCdsUo(cdsuo);
+  }
+
+  public PersonaWebDto savePersona(PersonaDto personaDto) {
+    return ace.savePersona(personaDto);
+  }
+
+  public UtenteWebDto createUtente(UtenteDto x) {
+    return ace.createUtente(x);
+  }
+
+  public PersonaEntitaOrganizzativaWebDto savePersonaEntitaOrganizzativa(PersonaEntitaOrganizzativaDto personaEntitaOrganizzativaDto) {
+    return ace.savePersonaEntitaOrganizzativa(personaEntitaOrganizzativaDto);
+  }
 }
