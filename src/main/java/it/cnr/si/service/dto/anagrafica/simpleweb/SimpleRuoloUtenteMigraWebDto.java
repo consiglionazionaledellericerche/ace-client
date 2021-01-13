@@ -9,11 +9,15 @@ import java.time.LocalDateTime;
 @Setter
 public class SimpleRuoloUtenteMigraWebDto extends SimpleWebPeriodDto {
 
+  private Integer id;
+
   private SimpleUtenteWebDto utente;
 
   private SimpleRuoloWebDto ruolo;
 
   private SimpleEntitaOrganizzativaWebDto entitaOrganizzativa;
+
+  private String utenteUva;
 
   private LocalDateTime dataUva;
 }
