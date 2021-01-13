@@ -91,11 +91,11 @@ public class AceService {
     return ace.getUtenteByUsernameV2(username);
   }
 
-  protected UtenteDto getUtenteDtoByUsername(String username) {
+  protected UtenteWebDto getUtenteDtoByUsername(String username) {
     return ace.getUtenteByUsername(username);
   }
 
-  public UtenteDto getUtente(Integer id) {
+  public UtenteWebDto getUtente(Integer id) {
     return ace.getUtenteById(id);
   }
 
