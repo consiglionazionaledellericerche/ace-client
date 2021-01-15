@@ -10,6 +10,7 @@ import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.Siper;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
+import it.cnr.si.service.dto.anagrafica.letture.UtenteWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,7 +77,7 @@ public class SiperService {
     public UserInfoDto getUserInfoByUsername(String username) {
         UserInfoDto userInfoDto = new UserInfoDto();
 
-        Optional<UtenteDto> optUtenteDto = Optional.ofNullable(aceService.getUtenteDtoByUsername(username));
+        Optional<UtenteWebDto> optUtenteWebDto = Optional.ofNullable(aceService.getUtenteDtoByUsername(username));
 
         //Recupero prima le informazioni da ACE
         Optional<PersonaWebDto> optPersonaWebDto = Optional.empty();
@@ -88,7 +89,7 @@ public class SiperService {
         }
 
         //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
-        if (optPersonaWebDto.isPresent() || optUtenteDto.isPresent()) {
+        if (optPersonaWebDto.isPresent() || optUtenteWebDto.isPresent()) {
             //Dati recuperati da Persona di ACE
             optPersonaWebDto.flatMap(el->Optional.ofNullable(el.getSede())).ifPresent(sede->{
                 userInfoDto.setCodice_sede(sede.getIdnsip());
@@ -119,7 +120,7 @@ public class SiperService {
             });
 
             //Dati recuperati da Utente di ACE
-            optUtenteDto.ifPresent(utenteDto -> {
+            optUtenteWebDto.ifPresent(utenteDto -> {
                 userInfoDto.setUid(utenteDto.getUsername());
                 userInfoDto.setEmail_comunicazioni(utenteDto.getEmail());
             });

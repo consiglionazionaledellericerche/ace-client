@@ -77,10 +77,10 @@ public interface Ace {
   ArrayList<BossDto> ruoliUtenteAttivi(@Param("username") String username);
 
   @RequestLine("GET /ace/v1/utente/{id}")
-  UtenteDto getUtenteById(@Param("id") Integer id);
+  UtenteWebDto getUtenteById(@Param("id") Integer id);
   
   @RequestLine("GET /ace/v1/utente/{username}")
-  UtenteDto getUtenteByUsername(@Param("username") String username);
+  UtenteWebDto getUtenteByUsername(@Param("username") String username);
 
   @RequestLine("GET /ace/v2/utente/{username}")
   SimpleUtenteWebDto getUtenteByUsernameV2(@Param("username") String username);
