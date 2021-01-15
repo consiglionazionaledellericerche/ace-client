@@ -124,7 +124,7 @@ public class EsterniTest {
 
                     PersonaEntitaOrganizzativaDto personaEntitaOrganizzativaDto = new PersonaEntitaOrganizzativaDto();
                     personaEntitaOrganizzativaDto.setPersona(personaWebDto.getId());
-                    personaEntitaOrganizzativaDto.setTipoAppartenenza(TipoAppartenenza.SEDE);
+                    personaEntitaOrganizzativaDto.setTipoAppartenenza(TipoAppartenenza.AFFERENZA_UO);
                     personaEntitaOrganizzativaDto.setEntitaOrganizzativa(Integer.valueOf(sedeIdByIdNsip));
                     personaEntitaOrganizzativaDto.setInizioValidita(
                             LocalDate.parse(dtIniValidita, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
@@ -141,7 +141,7 @@ public class EsterniTest {
                             .stream().findAny().isPresent()) {
                         PersonaEntitaOrganizzativaDto personaEntitaOrganizzativaDto = new PersonaEntitaOrganizzativaDto();
                         personaEntitaOrganizzativaDto.setPersona(Integer.valueOf(personaId.get()));
-                        personaEntitaOrganizzativaDto.setTipoAppartenenza(TipoAppartenenza.SEDE);
+                        personaEntitaOrganizzativaDto.setTipoAppartenenza(TipoAppartenenza.AFFERENZA_UO);
                         personaEntitaOrganizzativaDto.setEntitaOrganizzativa(Integer.valueOf(sedeIdByIdNsip));
                         personaEntitaOrganizzativaDto.setInizioValidita(
                                 LocalDate.parse(dtIniValidita, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
