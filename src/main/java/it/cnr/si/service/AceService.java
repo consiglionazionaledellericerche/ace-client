@@ -419,4 +419,9 @@ public class AceService {
   public PersonaEntitaOrganizzativaWebDto savePersonaEntitaOrganizzativa(PersonaEntitaOrganizzativaDto personaEntitaOrganizzativaDto) {
     return ace.savePersonaEntitaOrganizzativa(personaEntitaOrganizzativaDto);
   }
+
+  public PersonaEntitaOrganizzativaWebDto updatePersonaEntitaOrganizzativa(PersonaEntitaOrganizzativaDto personaEntitaOrganizzativaDto) {
+    return ace.updatePersonaEntitaOrganizzativa(personaEntitaOrganizzativaDto);
+  }
+
 }
