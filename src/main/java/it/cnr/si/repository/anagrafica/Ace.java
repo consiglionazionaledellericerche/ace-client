@@ -184,6 +184,9 @@ public interface Ace {
   @RequestLine("GET /ace/v1/personaentitaorganizzativa/cdsuo/utenti?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
   List<SimpleUtenteWebDto> findUtentiCdsuo(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
+  @RequestLine("GET /ace/v1/personaentitaorganizzativa/cdsuo/utenti/cessati?cdsuo={cdsuo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
+  List<SimpleUtenteWebDto> findUtentiCessatiCdsuo(@Param("cdsuo") String cdsuo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
+
   @RequestLine("GET /ace/v1/personaentitaorganizzativa/struttura/entitaorganizzative?username={username}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
   List<SimpleEntitaOrganizzativaWebDto> findEntitaOrganizzativeStruttura(@Param("username") String username, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 

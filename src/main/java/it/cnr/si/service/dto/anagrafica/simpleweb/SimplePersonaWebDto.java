@@ -28,4 +28,6 @@ public class SimplePersonaWebDto implements SimpleDto {
   private TipoContratto tipoContratto;
 
   private SimpleEntitaOrganizzativaWebDto sede;
+
+  private SimpleEntitaOrganizzativaWebDto lastSede;
 }

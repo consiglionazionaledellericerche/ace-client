@@ -38,12 +38,14 @@ public class UserInfoTest {
 
         String username = "roberta.angelini";
 
-        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
+        UserInfoDto userInfoDto = null;
+        try {
+            userInfoDto = siperService.getUserInfoByUsername(username);
+        } catch (FeignException e) {
+            assertTrue( e.getMessage().contains("[403 Forbidden] during [GET]"));
+        }
 
-        assertTrue( userInfoDto.getCognome().equals("ANGELINI"));
-        assertTrue( userInfoDto.getNome().equals("ROBERTA"));
-        assertTrue( userInfoDto.getTelefono_comunicazioni().equals("0649913433"));
-
+        Assert.isNull( userInfoDto, "Lo user " + username + " esiste.");
     }
 
     @Test
@@ -62,9 +64,14 @@ public class UserInfoTest {
     public void testUserInfoError2() {
         String username = "app.missioni";
 
-        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
+        UserInfoDto userInfoDto = null;
+        try {
+            userInfoDto = siperService.getUserInfoByUsername(username);
+        } catch (FeignException e) {
+            assertTrue( e.getMessage().contains("[403 Forbidden] during [GET]"));
+        }
 
-        assertTrue( userInfoDto.getCognome().equals("Missioni"));
+        Assert.isNull( userInfoDto, "Lo user " + username + " esiste.");
     }
 
 }

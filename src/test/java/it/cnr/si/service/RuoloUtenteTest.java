@@ -40,10 +40,8 @@ public class RuoloUtenteTest {
 
     @Test
     public void testFindRuoloUtenteByDuva() {
-        List<SimpleRuoloUtenteMigraWebDto> result = aceService.findRuoloUtenteByDuva(LocalDate.now(), null)
-                .stream()
-                .collect(Collectors.toList());
+        List<SimpleRuoloUtenteMigraWebDto> result = aceService.findRuoloUtenteByDuva(LocalDate.now(), null);
 
-        Assert.isTrue(result.isEmpty(), "Lista non vuota.");
+        Assert.notNull(result, "Lista assente.");
     }
 }
