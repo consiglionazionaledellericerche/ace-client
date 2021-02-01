@@ -9,4 +9,6 @@ import lombok.Setter;
 public class PersonaWebDto extends PersonaDto {
 
   private EntitaOrganizzativaWebDto sede;
+
+  private EntitaOrganizzativaWebDto lastSede;
 }

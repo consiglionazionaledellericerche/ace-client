@@ -91,7 +91,7 @@ public class SiperService {
         //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
         if (optPersonaWebDto.isPresent() || optUtenteWebDto.isPresent()) {
             //Dati recuperati da Persona di ACE
-            optPersonaWebDto.flatMap(el->Optional.ofNullable(el.getSede())).ifPresent(sede->{
+            optPersonaWebDto.flatMap(el->Optional.ofNullable(el.getLastSede())).ifPresent(sede->{
                 userInfoDto.setCodice_sede(sede.getIdnsip());
                 userInfoDto.setSigla_sede(sede.getSigla());
                 userInfoDto.setStruttura_appartenenza(sede.getDenominazione());
