@@ -415,6 +415,9 @@ public class AceService {
   public PersonaWebDto savePersona(PersonaDto personaDto) {
     return ace.savePersona(personaDto);
   }
+  public PersonaWebDto updatePersona(PersonaDto personaDto) {
+    return ace.updatePersona(personaDto);
+  }
 
   public UtenteWebDto createUtente(UtenteDto x) {
     return ace.createUtente(x);
