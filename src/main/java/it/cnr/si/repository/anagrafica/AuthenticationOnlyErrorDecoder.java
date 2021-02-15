@@ -1,20 +1,16 @@
 package it.cnr.si.repository.anagrafica;
 
 import feign.Response;
-import feign.RetryableException;
 import feign.codec.ErrorDecoder;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.http.HttpStatus;
+import it.cnr.si.service.AceURLCondition;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
-import org.springframework.web.util.UriUtils;
-
-import java.nio.charset.StandardCharsets;
 
 @Component
-@ConditionalOnProperty(name = "ace.url")
+@Conditional(AceURLCondition.class)
 public class AuthenticationOnlyErrorDecoder implements ErrorDecoder {
 
-    private ErrorDecoder inner = new ErrorDecoder.Default();
+    private final ErrorDecoder inner = new ErrorDecoder.Default();
 
     public Exception decode(String methodKey, Response response) {
         if (response.status() == 401) {

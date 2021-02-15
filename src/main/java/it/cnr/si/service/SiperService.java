@@ -11,11 +11,10 @@ import it.cnr.si.repository.anagrafica.Siper;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.letture.UtenteWebDto;
-import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
@@ -27,15 +26,14 @@ import java.util.Optional;
 /**
  * Chi utilizza questa classe deve necessariamente definire all'interno della propria applicazione
  * le seguenti properties
- *
+ * <p>
  * siper.url, siper.username, siper.password
- *
+ * <p>
  * Altrimenti l'avvio dell'applicazione fallisce con errore
  * No qualifying bean of type [it.cnr.si.service.SiperService] found for dependency [it.cnr.si.service.SiperService]
- *
  */
 @Service
-@ConditionalOnProperty(name = "siper.url")
+@Conditional(SiperURLCondition.class)
 public class SiperService {
 
     private final org.slf4j.Logger log = LoggerFactory.getLogger(SiperService.class);
@@ -50,7 +48,7 @@ public class SiperService {
     private Siper siper;
 
     @Autowired
-    private AceService aceService;
+    private final AceService aceService;
 
     private Ace ace;
 
@@ -91,7 +89,7 @@ public class SiperService {
         //Se almeno un record esiste vuol dire che ho i permessi di vedere l'utente e cerco le informazioni mancanti su siper
         if (optPersonaWebDto.isPresent() || optUtenteWebDto.isPresent()) {
             //Dati recuperati da Persona di ACE
-            optPersonaWebDto.flatMap(el->Optional.ofNullable(el.getLastSede())).ifPresent(sede->{
+            optPersonaWebDto.flatMap(el -> Optional.ofNullable(el.getLastSede())).ifPresent(sede -> {
                 userInfoDto.setCodice_sede(sede.getIdnsip());
                 userInfoDto.setSigla_sede(sede.getSigla());
                 userInfoDto.setStruttura_appartenenza(sede.getDenominazione());
@@ -104,7 +102,7 @@ public class SiperService {
                 userInfoDto.setCodice_uo(sede.getCdsuo());
             });
 
-            optPersonaWebDto.ifPresent(personaWebDto-> {
+            optPersonaWebDto.ifPresent(personaWebDto -> {
                 userInfoDto.setLivello_profilo(personaWebDto.getLivello());
                 userInfoDto.setMatricola(personaWebDto.getMatricola());
                 userInfoDto.setNome(personaWebDto.getNome());
@@ -113,8 +111,8 @@ public class SiperService {
                 userInfoDto.setSesso(personaWebDto.getSesso());
 
                 DateTimeFormatter dateFormatter = DateTimeFormatter
-                          .ofPattern("yyyy-MM-dd", Locale.ITALIAN)
-                          .withZone(ZoneId.of("Europe/Rome"));
+                        .ofPattern("yyyy-MM-dd", Locale.ITALIAN)
+                        .withZone(ZoneId.of("Europe/Rome"));
 
                 userInfoDto.setData_nascita(personaWebDto.getDataNascita().format(dateFormatter));
             });
