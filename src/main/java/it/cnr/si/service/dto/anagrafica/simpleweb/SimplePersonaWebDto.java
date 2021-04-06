@@ -30,4 +30,8 @@ public class SimplePersonaWebDto implements SimpleDto {
   private SimpleEntitaOrganizzativaWebDto sede;
 
   private SimpleEntitaOrganizzativaWebDto lastSede;
+
+  private String livello;
+
+  private String profilo;
 }
