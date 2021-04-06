@@ -2,15 +2,15 @@ package it.cnr.si.repository.anagrafica;
 
 import feign.RetryableException;
 import feign.Retryer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import it.cnr.si.service.AceURLCondition;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnProperty(name = "ace.url")
+@Conditional(AceURLCondition.class)
 public class ReauthenticateRetryer extends Retryer.Default {
 
-    private TokenRequestInterceptor tokenRequestInterceptor;
+    private final TokenRequestInterceptor tokenRequestInterceptor;
 
     public ReauthenticateRetryer(TokenRequestInterceptor tokenRequestInterceptor) {
         super();

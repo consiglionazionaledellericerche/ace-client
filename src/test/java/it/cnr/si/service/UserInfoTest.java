@@ -3,28 +3,14 @@ package it.cnr.si.service;
 import feign.FeignException;
 import it.cnr.si.AceClientConfiguration;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
-import it.cnr.si.service.dto.anagrafica.base.PageDto;
-import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
-import it.cnr.si.service.dto.anagrafica.base.Select2Item;
-import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
-import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.MediaType;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.Assert;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = AceClientConfiguration.class)
@@ -40,9 +26,9 @@ public class UserInfoTest {
 
         UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
 
-        assertTrue( userInfoDto.getCognome().equals("ANGELINI"));
-        assertTrue( userInfoDto.getNome().equals("ROBERTA"));
-        assertTrue( userInfoDto.getTelefono_comunicazioni().equals("0649913433"));
+        assertTrue(userInfoDto.getCognome().equals("ANGELINI"));
+        assertTrue(userInfoDto.getNome().equals("ROBERTA"));
+        assertTrue(userInfoDto.getTelefono_comunicazioni().equals("0649913433"));
 
     }
 
@@ -53,7 +39,7 @@ public class UserInfoTest {
         try {
             userInfoDto = siperService.getUserInfoByUsername(username);
         } catch (FeignException e) {
-            assertTrue( e.getMessage().contains("[404 Not Found] during [GET]"));
+            assertTrue(e.getMessage().contains("[404 Not Found] during [GET]"));
         }
         Assert.isNull(userInfoDto, "Lo user " + username + " esiste.");
     }
@@ -64,7 +50,7 @@ public class UserInfoTest {
 
         UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
 
-        assertTrue( userInfoDto.getCognome().equals("Missioni"));
+        assertTrue(userInfoDto.getCognome().equals("Missioni"));
     }
 
 }
