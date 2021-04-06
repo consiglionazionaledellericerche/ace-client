@@ -11,6 +11,7 @@ import it.cnr.si.service.dto.anagrafica.scritture.PersonaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.PersonaEntitaOrganizzativaDto;
 import it.cnr.si.service.dto.anagrafica.scritture.UtenteDto;
 import org.junit.Assert;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.slf4j.Logger;
@@ -55,6 +56,7 @@ public class EsterniTest {
 
 
     @Test
+    @Ignore
     public void testImportPersonaleEsterno() throws IOException {
         try (
                 Reader reader = Files.newBufferedReader(Paths.get("src","test","resources", CSV_FILE_PATH));
