@@ -1,5 +1,8 @@
 package it.cnr.si.repository.anagrafica;
 
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.exceptions.JWTDecodeException;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import it.cnr.si.service.AceURLCondition;
@@ -44,15 +47,25 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     @Override
     public void apply(RequestTemplate requestTemplate) {
 
-        if (isExpiringOrExpired()) {
-            token = authService.getRefreshedToken(token.getRefresh_token());
-            bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
+        if (isExpiringOrExpired(bestBefore)) {
+            // se è scaduto anche il refresh token devo rifare il login
+            if (isExpiringOrExpired(token.getRefresh_token())) {
+                login();
+            } else {
+                token = authService.getRefreshedToken(token.getRefresh_token());
+                bestBefore = new Date(System.currentTimeMillis() + token.getExpires_in() * SEC);
+            }
         }
 
         requestTemplate.header("Authorization", "Bearer " + token.getAccess_token());
     }
 
-    private boolean isExpiringOrExpired() {
+    private boolean isExpiringOrExpired(String jwtToken) {
+        DecodedJWT jwt = JWT.decode(jwtToken);
+        return isExpiringOrExpired(jwt.getExpiresAt());
+    }
+
+    private boolean isExpiringOrExpired(Date bestBefore) {
         Date fiveSecondsInTheFuture = new Date();
         fiveSecondsInTheFuture.setTime(fiveSecondsInTheFuture.getTime() + 5000);
         boolean before = bestBefore.before(fiveSecondsInTheFuture);
