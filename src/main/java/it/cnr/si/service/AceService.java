@@ -435,4 +435,13 @@ public class AceService {
         return ace.updatePersonaEntitaOrganizzativa(personaEntitaOrganizzativaDto);
     }
 
+    public List<SimpleEntitaOrganizzativaWebDto> getListaDipartimenti() {
+
+        return ace.entitaOrganizzativaFind(new HashMap<>())
+                .stream()
+                .filter(eo -> "DIP".equals(eo.getTipo().getSigla()))
+                .collect(Collectors.toList());
+
+    }
+
 }
