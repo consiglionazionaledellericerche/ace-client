@@ -27,4 +27,5 @@ public class PersonaDto extends MutableDto {
   private LocalDate dataPrevistaCessazione;
   private String livello;
   private String profilo;
+  private Boolean dipendente;
 }

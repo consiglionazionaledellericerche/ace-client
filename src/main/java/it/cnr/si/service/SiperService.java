@@ -103,8 +103,10 @@ public class SiperService {
             });
 
             optPersonaWebDto.ifPresent(personaWebDto -> {
-                userInfoDto.setLivello_profilo(personaWebDto.getLivello());
-                userInfoDto.setMatricola(personaWebDto.getMatricola());
+                if (personaWebDto.getDipendente().equals(Boolean.TRUE)) {
+                    userInfoDto.setLivello_profilo(personaWebDto.getLivello());
+                    userInfoDto.setMatricola(personaWebDto.getMatricola());
+                }
                 userInfoDto.setNome(personaWebDto.getNome());
                 userInfoDto.setCognome(personaWebDto.getCognome());
                 userInfoDto.setCodice_fiscale(personaWebDto.getCodiceFiscale());
