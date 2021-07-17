@@ -28,7 +28,7 @@ public class GetBossByUsernameTest {
 	public void getbossDirettoreByUsernameTest() {
 		String username = "roberta.angelini";
 		TipoAppartenenza tipoAppartenenza = TipoAppartenenza.SEDE;
-		LocalDate dateRif = LocalDate.now();
+		LocalDate dateRif = LocalDate.of(2020, 1, 1);
 		String ruolo = "responsabile-struttura";
 		Integer level = 0;
 

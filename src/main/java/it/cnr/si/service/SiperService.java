@@ -103,7 +103,7 @@ public class SiperService {
             });
 
             optPersonaWebDto.ifPresent(personaWebDto -> {
-                if (personaWebDto.getDipendente().equals(Boolean.TRUE)) {
+                if (Optional.ofNullable(personaWebDto.getDipendente()).orElse(Boolean.FALSE).equals(Boolean.TRUE)) {
                     userInfoDto.setLivello_profilo(personaWebDto.getLivello());
                     userInfoDto.setMatricola(personaWebDto.getMatricola());
                 }
