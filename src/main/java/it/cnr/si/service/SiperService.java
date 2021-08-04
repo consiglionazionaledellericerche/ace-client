@@ -116,7 +116,7 @@ public class SiperService {
                         .ofPattern("yyyy-MM-dd", Locale.ITALIAN)
                         .withZone(ZoneId.of("Europe/Rome"));
 
-                userInfoDto.setData_nascita(personaWebDto.getDataNascita().format(dateFormatter));
+                userInfoDto.setData_nascita(Optional.ofNullable(personaWebDto.getDataNascita()).map(el->el.format(dateFormatter)).orElse(null));
             });
 
             //Dati recuperati da Utente di ACE
