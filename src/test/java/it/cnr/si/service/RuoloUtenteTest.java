@@ -27,7 +27,7 @@ public class RuoloUtenteTest {
     private AceService aceService;
 
     @Test
-    public void testGetUtentiInRuoloEo() {
+    public void testGetUtentiInRuoloEo() throws Exception {
         List<String> utentiInRuoloCnr = aceService.getUtentiInRuoloEo("direttore", 34546)
                 .stream()
                 .map(SimpleUtenteWebDto::getUsername)

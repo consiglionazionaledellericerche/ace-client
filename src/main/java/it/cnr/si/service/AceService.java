@@ -3,6 +3,7 @@ package it.cnr.si.service;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import feign.Feign;
+import feign.FeignException;
 import feign.RequestInterceptor;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
@@ -27,6 +28,7 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -167,14 +169,18 @@ public class AceService {
         return ace.ruoliSsoAttivi(username, siglaContesto);
     }
 
-    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) {
-        Map<String, Object> params = new HashMap<>();
+    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws Exception {
+        try {
+            Map<String, Object> params = new HashMap<>();
 
-        params.put("siglaRuolo", siglaRuolo);
-        params.put("entitaorganizzativa", idEo);
-        params.values().removeIf(Objects::isNull);
+            params.put("siglaRuolo", siglaRuolo);
+            params.put("entitaorganizzativa", idEo);
+            params.values().removeIf(Objects::isNull);
 
-        return ace.utentiInRuoloEo(params);
+            return ace.utentiInRuoloEo(params);
+        } catch (FeignException e){
+            throw new Exception(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()));
+        }
     }
 
     public List<BossDto> getUtentiInRuoloCnr(String siglaRuolo) {

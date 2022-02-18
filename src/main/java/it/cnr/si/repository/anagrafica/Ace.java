@@ -88,7 +88,7 @@ public interface Ace {
     @RequestLine("GET /ace/v1/utente/search")
     List<SimpleUtenteWebDto> getUtenti(@QueryMap Map<String, ?> query);
 
-    @RequestLine("GET /ace/v1/ruoloutente/utenti")
+    @RequestLine("GET /ace/v2/ruoloutente/utenti")
     List<SimpleUtenteWebDto> utentiInRuoloEo(@QueryMap Map<String, ?> query);
 
     @RequestLine("GET /ace/v1/ruolopersona/search")
