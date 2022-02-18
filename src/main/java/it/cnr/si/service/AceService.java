@@ -163,6 +163,10 @@ public class AceService {
         return ace.ruoliSsoAttivi(username);
     }
 
+    public List<SsoModelWebDto> ruoliSsoAttivi(String username, String siglaContesto) {
+        return ace.ruoliSsoAttivi(username, siglaContesto);
+    }
+
     public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) {
         Map<String, Object> params = new HashMap<>();
 
