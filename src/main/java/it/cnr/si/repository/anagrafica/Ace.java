@@ -157,6 +157,9 @@ public interface Ace {
     @RequestLine("GET /ace/v1/boss/struttura/responsabile?username={username}&siglaRuolo={siglaRuolo}&dateRif={dateRif}&tipoAppartenenza={tipoAppartenenza}")
     BossDto findResponsabileStruttura(@Param("username") String username, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif, @Param("tipoAppartenenza") TipoAppartenenza tipoAppartenenza);
 
+    @RequestLine("GET /ace/v1/boss/struttura/responsabile/bycodicesede?codiceSede={codiceSede}&siglaRuolo={siglaRuolo}&dateRif={dateRif}")
+    BossDto findResponsabileStrutturaByCodiceSede(@Param("codiceSede") String codiceSede, @Param("siglaRuolo") String siglaRuolo, @Param("dateRif") LocalDate dateRif);
+
     @RequestLine("GET /ace/v1/boss/utente/responsabile?username={username}")
     BossDto findResponsabileUtente(@Param("username") String username);
 

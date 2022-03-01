@@ -369,6 +369,10 @@ public class AceService {
         return ace.findResponsabileStruttura(username, dateRif, tipoAppartenenza);
     }
 
+    public BossDto findResponsabileStrutturaByCodiceSede(String codiceSede, LocalDate dateRif, String siglaRuolo) {
+        return ace.findResponsabileStrutturaByCodiceSede(codiceSede, siglaRuolo, dateRif);
+    }
+
     public BossDto findResponsabileStruttura(String username, LocalDate dateRif, TipoAppartenenza tipoAppartenenza, String siglaRuolo) {
         return ace.findResponsabileStruttura(username, siglaRuolo, dateRif, tipoAppartenenza);
     }
