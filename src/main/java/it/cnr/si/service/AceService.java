@@ -169,7 +169,7 @@ public class AceService {
         return ace.ruoliSsoAttivi(username, siglaContesto);
     }
 
-    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws Exception {
+    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws RuntimeException {
         try {
             Map<String, Object> params = new HashMap<>();
 
@@ -179,7 +179,7 @@ public class AceService {
 
             return ace.utentiInRuoloEo(params);
         } catch (FeignException e){
-            throw new Exception(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()));
+            throw new RuntimeException(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()), e);
         }
     }
 
