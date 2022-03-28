@@ -170,11 +170,16 @@ public class AceService {
     }
 
     public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws Exception {
+        return this.getUtentiInRuoloEo(siglaRuolo, idEo, LocalDate.now());
+    }
+
+    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo, LocalDate data) throws Exception {
         try {
             Map<String, Object> params = new HashMap<>();
 
             params.put("siglaRuolo", siglaRuolo);
             params.put("entitaorganizzativa", idEo);
+            params.put("data", Optional.ofNullable(data).orElse(LocalDate.now()));
             params.values().removeIf(Objects::isNull);
 
             return ace.utentiInRuoloEo(params);

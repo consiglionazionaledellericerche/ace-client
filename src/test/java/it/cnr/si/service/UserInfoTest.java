@@ -22,7 +22,7 @@ public class UserInfoTest {
     @Test
     public void testUserInfo() {
 
-        String username = "antoniocamachogonzalez";
+        String username = "valerio.lembo";
 
         UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
 
