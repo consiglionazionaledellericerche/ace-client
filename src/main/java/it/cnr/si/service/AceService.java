@@ -28,7 +28,6 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -169,11 +168,11 @@ public class AceService {
         return ace.ruoliSsoAttivi(username, siglaContesto);
     }
 
-    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws Exception {
+    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws RuntimeException {
         return this.getUtentiInRuoloEo(siglaRuolo, idEo, LocalDate.now());
     }
 
-    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo, LocalDate data) throws Exception {
+    public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo, LocalDate data) throws RuntimeException {
         try {
             Map<String, Object> params = new HashMap<>();
 
@@ -184,7 +183,7 @@ public class AceService {
 
             return ace.utentiInRuoloEo(params);
         } catch (FeignException e){
-            throw new Exception(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()));
+            throw new RuntimeException(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()), e);
         }
     }
 
