@@ -1,10 +1,9 @@
 package it.cnr.si.repository.anagrafica;
 
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.exceptions.JWTDecodeException;
-import com.auth0.jwt.interfaces.DecodedJWT;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
 import it.cnr.si.service.AceURLCondition;
 import it.cnr.si.service.AuthService;
 import it.cnr.si.service.dto.anagrafica.AceJwt;
@@ -28,6 +27,10 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     private String username;
     @Value("${ace.password}")
     private String password;
+
+    @Value("${ace.signing.key}")
+    private String signingKey;
+
     @Autowired
     private AuthService authService;
     private AceJwt token;
@@ -61,8 +64,10 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     }
 
     private boolean isExpiringOrExpired(String jwtToken) {
-        DecodedJWT jwt = JWT.decode(jwtToken);
-        return isExpiringOrExpired(jwt.getExpiresAt());
+        Claims claims = Jwts.parser()
+                .setSigningKey(signingKey)
+                .parseClaimsJws(jwtToken).getBody();
+        return isExpiringOrExpired(claims.getExpiration());
     }
 
     private boolean isExpiringOrExpired(Date bestBefore) {
@@ -75,7 +80,6 @@ public class TokenRequestInterceptor implements RequestInterceptor {
                 fiveSecondsInTheFuture,
                 before);
         return before;
-
     }
 
 }

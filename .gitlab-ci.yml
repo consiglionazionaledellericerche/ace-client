@@ -19,7 +19,7 @@ test:
   stage: test
   image: docker.si.cnr.it/cnr-maven:$CNR_MAVEN_VERSION
   script:
-    - mvn -B clean compile sonar:sonar -Dsonar.host.url=http://sonar.si.cnr.it test package -fae -Dace.password=$ACE_PASSWORD
+    - mvn -B clean compile sonar:sonar -Dsonar.host.url=http://sonar.si.cnr.it test package -fae -Dace.password=$ACE_PASSWORD -Dace.signing.key=$ACE_SIGNING_KEY
   allow_failure: true
 
 maven-deploy-tag:
