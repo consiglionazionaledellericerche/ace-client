@@ -468,6 +468,10 @@ public class AceService {
     }
 
     public UserInfoDto getUserInfoDto(String username) {
+        return getUserInfoDto(username, true);
+    }
+
+    public UserInfoDto getUserInfoDto(String username, boolean boss) {
         UserInfoDto userInfoDto = new UserInfoDto();
         final SimpleUtenteWebDto utente = ace.getUtenteByUsernameV2(username);
         Optional.ofNullable(utente.getPersona())
@@ -484,13 +488,15 @@ public class AceService {
                     userInfoDto.setCodice_uo(personaById.getSede().getCdsuo());
                     userInfoDto.setLivello_profilo(personaById.getLivello());
                     userInfoDto.setMatricola(personaById.getMatricola());
-                    try {
-                        userInfoDto.setBoss(
-                                Optional.ofNullable(ace.findResponsabileStruttura(username))
-                                        .map(BossDto::getUtente)
-                                        .orElse(null)
-                        );
-                    } catch (FeignException.NotFound|FeignException.NotAcceptable _ex) {
+                    if (boss) {
+                        try {
+                            userInfoDto.setBoss(
+                                    Optional.ofNullable(ace.findResponsabileStruttura(username))
+                                            .map(BossDto::getUtente)
+                                            .orElse(null)
+                            );
+                        } catch (FeignException.NotFound|FeignException.NotAcceptable _ex) {
+                        }
                     }
                 });
         userInfoDto.setEmail_comunicazioni(utente.getEmail());
