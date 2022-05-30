@@ -10,6 +10,7 @@ import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
 import it.cnr.si.repository.anagrafica.AuthenticationOnlyErrorDecoder;
 import it.cnr.si.repository.anagrafica.ReauthenticateRetryer;
+import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
@@ -466,4 +467,54 @@ public class AceService {
 
     }
 
+    public UserInfoDto getUserInfoDto(String username) {
+        UserInfoDto userInfoDto = new UserInfoDto();
+        final SimpleUtenteWebDto utente = ace.getUtenteByUsernameV2(username);
+        Optional.ofNullable(utente.getPersona())
+                .ifPresent(persona -> {
+                    final PersonaWebDto personaById = ace.personaById(persona.getId());
+                    userInfoDto.setNome(personaById.getNome());
+                    userInfoDto.setCognome(personaById.getCognome());
+                    userInfoDto.setCodice_fiscale(personaById.getCodiceFiscale());
+                    userInfoDto.setProfilo(personaById.getLivelloProfilo());
+                    userInfoDto.setStruttura_appartenenza(personaById.getSede().getDenominazione());
+                    userInfoDto.setCodice_sede(personaById.getSede().getIdnsip());
+                    userInfoDto.setSigla_sede(personaById.getSede().getSigla());
+                    userInfoDto.setCitta_sede(personaById.getSede().getIndirizzoPrincipale().getComune());
+                    userInfoDto.setCodice_uo(personaById.getSede().getCdsuo());
+                    userInfoDto.setLivello_profilo(personaById.getLivello());
+                    userInfoDto.setMatricola(personaById.getMatricola());
+                    try {
+                        userInfoDto.setBoss(
+                                Optional.ofNullable(ace.findResponsabileStruttura(username))
+                                        .map(BossDto::getUtente)
+                                        .orElse(null)
+                        );
+                    } catch (FeignException.NotFound|FeignException.NotAcceptable _ex) {
+                    }
+                });
+        userInfoDto.setEmail_comunicazioni(utente.getEmail());
+        userInfoDto.setUid(utente.getUsername());
+
+        final Optional<Integer> matricola = Optional.ofNullable(utente.getPersona())
+                .flatMap(simplePersonaWebDto -> Optional.ofNullable(simplePersonaWebDto.getMatricola()));
+        if (matricola.isPresent()) {
+            final DipendenteDto dipendente = ace.getDipendente(matricola.get());
+            userInfoDto.setSesso(dipendente.getDipSesso());
+            userInfoDto.setData_nascita(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataNas().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
+            userInfoDto.setComune_nascita(dipendente.getDipComNas());
+            userInfoDto.setProvincia_nascita(dipendente.getDipProvNas());
+            userInfoDto.setNazione_nascita(dipendente.getDipNazNas());
+            userInfoDto.setFl_cittadino_italiano(dipendente.getDipCittAtt().equalsIgnoreCase("I"));
+            userInfoDto.setIndirizzo_residenza(dipendente.getDipIndRes());
+            userInfoDto.setCap_residenza(dipendente.getDipCapRes());
+            userInfoDto.setComune_residenza(dipendente.getDipComRes());
+            userInfoDto.setProvincia_residenza(dipendente.getDipProvRes());
+            userInfoDto.setTelefono_comunicazioni(dipendente.getDipTelRec());
+            if (Optional.ofNullable(dipendente.getDipDataCess()).isPresent()) {
+                userInfoDto.setData_nascita(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataCess().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
+            }
+        }
+        return userInfoDto;
+    }
 }

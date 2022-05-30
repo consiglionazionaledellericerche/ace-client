@@ -2,10 +2,6 @@ ace:
   url: "http://api.ace.cnr.it/api"
   username: app.ace
   password:
-siper:
-  url:
-  username:
-  password:
 
 authJWT:
   username: ace

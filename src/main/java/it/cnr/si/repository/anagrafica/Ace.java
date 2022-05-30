@@ -1,6 +1,7 @@
 package it.cnr.si.repository.anagrafica;
 
 import feign.*;
+import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
 import it.cnr.si.service.dto.anagrafica.base.Select2Dto;
@@ -229,5 +230,8 @@ public interface Ace {
 
     @RequestLine("DELETE /ace/v1/utente/delete/{id}")
     void deleteUtente(@Param("id") int id);
+
+    @RequestLine("GET /siper/v1/dipendente/{matricola}")
+    DipendenteDto getDipendente(@Param("matricola") Integer var1);
 
 }

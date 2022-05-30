@@ -10,6 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.Assert;
 
+import java.util.Optional;
+
 import static org.junit.Assert.assertTrue;
 
 @RunWith(SpringRunner.class)
@@ -17,18 +19,18 @@ import static org.junit.Assert.assertTrue;
 public class UserInfoTest {
 
     @Autowired
-    private SiperService siperService;
+    private AceService aceService;
 
     @Test
     public void testUserInfo() {
 
         String username = "valerio.lembo";
 
-        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
+        UserInfoDto userInfoDto = aceService.getUserInfoDto(username);
 
-        assertTrue(userInfoDto.getCognome().equals("ANGELINI"));
-        assertTrue(userInfoDto.getNome().equals("ROBERTA"));
-        assertTrue(userInfoDto.getTelefono_comunicazioni().equals("0649913433"));
+        assertTrue(userInfoDto.getCognome().equals("LEMBO"));
+        assertTrue(userInfoDto.getNome().equals("VALERIO"));
+        assertTrue(userInfoDto.getTelefono_comunicazioni().equals("333/8693419"));
 
     }
 
@@ -37,7 +39,7 @@ public class UserInfoTest {
         String username = "pinco.pallino";
         UserInfoDto userInfoDto = null;
         try {
-            userInfoDto = siperService.getUserInfoByUsername(username);
+            userInfoDto = aceService.getUserInfoDto(username);
         } catch (FeignException e) {
             assertTrue(e.getMessage().contains("[404 Not Found] during [GET]"));
         }
@@ -48,9 +50,9 @@ public class UserInfoTest {
     public void testUserInfoError2() {
         String username = "app.missioni";
 
-        UserInfoDto userInfoDto = siperService.getUserInfoByUsername(username);
+        UserInfoDto userInfoDto = aceService.getUserInfoDto(username);
 
-        assertTrue(userInfoDto.getCognome().equals("Missioni"));
+        assertTrue(!Optional.ofNullable(userInfoDto.getCognome()).isPresent());
     }
 
 }

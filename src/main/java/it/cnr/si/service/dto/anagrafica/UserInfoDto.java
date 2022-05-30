@@ -1,5 +1,7 @@
 package it.cnr.si.service.dto.anagrafica;
 
+import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
+
 import java.io.Serializable;
 
 public class UserInfoDto implements Serializable {
@@ -40,6 +42,7 @@ public class UserInfoDto implements Serializable {
     private String uid;
     private String data_cessazione;
     private String scadenza_account;
+    private SimpleUtenteWebDto boss;
 
     public String getNome() {
         return nome;
@@ -327,5 +330,13 @@ public class UserInfoDto implements Serializable {
 
     public void setScadenza_account(String scadenza_account) {
         this.scadenza_account = scadenza_account;
+    }
+
+    public SimpleUtenteWebDto getBoss() {
+        return boss;
+    }
+
+    public void setBoss(SimpleUtenteWebDto boss) {
+        this.boss = boss;
     }
 }

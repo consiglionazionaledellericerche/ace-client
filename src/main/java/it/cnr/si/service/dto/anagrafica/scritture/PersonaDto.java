@@ -28,4 +28,6 @@ public class PersonaDto extends MutableDto {
   private String livello;
   private String profilo;
   private Boolean dipendente;
+  private String livelloProfilo;
+
 }
