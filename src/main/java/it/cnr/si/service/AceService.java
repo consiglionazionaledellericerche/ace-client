@@ -518,7 +518,7 @@ public class AceService {
             userInfoDto.setProvincia_residenza(dipendente.getDipProvRes());
             userInfoDto.setTelefono_comunicazioni(dipendente.getDipTelRec());
             if (Optional.ofNullable(dipendente.getDipDataCess()).isPresent()) {
-                userInfoDto.setData_nascita(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataCess().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
+                userInfoDto.setData_cessazione(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataCess().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
             }
         }
         return userInfoDto;
