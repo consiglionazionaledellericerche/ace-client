@@ -473,19 +473,27 @@ public class AceService {
 
     public UserInfoDto getUserInfoDto(String username, boolean boss) {
         UserInfoDto userInfoDto = new UserInfoDto();
-        final SimpleUtenteWebDto utente = ace.getUtenteByUsernameV2(username);
-        Optional.ofNullable(utente.getPersona())
+        final Optional<SimpleUtenteWebDto> utente = Optional.ofNullable(ace.getUtenteByUsernameV2(username));
+        utente.flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getPersona()))
                 .ifPresent(persona -> {
                     final PersonaWebDto personaById = ace.personaById(persona.getId());
                     userInfoDto.setNome(personaById.getNome());
                     userInfoDto.setCognome(personaById.getCognome());
                     userInfoDto.setCodice_fiscale(personaById.getCodiceFiscale());
                     userInfoDto.setProfilo(personaById.getLivelloProfilo());
-                    userInfoDto.setStruttura_appartenenza(personaById.getSede().getDenominazione());
-                    userInfoDto.setCodice_sede(personaById.getSede().getIdnsip());
-                    userInfoDto.setSigla_sede(personaById.getSede().getSigla());
-                    userInfoDto.setCitta_sede(personaById.getSede().getIndirizzoPrincipale().getComune());
-                    userInfoDto.setCodice_uo(personaById.getSede().getCdsuo());
+                    final Optional<EntitaOrganizzativaWebDto> sede = Optional.ofNullable(personaById.getSede());
+                    if (sede.isPresent()) {
+                        userInfoDto.setStruttura_appartenenza(sede.get().getDenominazione());
+                        userInfoDto.setCodice_sede(sede.get().getIdnsip());
+                        userInfoDto.setSigla_sede(sede.get().getSigla());
+                        userInfoDto.setCitta_sede(
+                                sede
+                                        .flatMap(entitaOrganizzativaWebDto -> Optional.ofNullable(entitaOrganizzativaWebDto.getIndirizzoPrincipale()))
+                                        .flatMap(indirizzoWebDto -> Optional.ofNullable(indirizzoWebDto.getComune()))
+                                        .orElse(null)
+                        );
+                        userInfoDto.setCodice_uo(sede.get().getCdsuo());
+                    }
                     userInfoDto.setLivello_profilo(personaById.getLivello());
                     userInfoDto.setMatricola(personaById.getMatricola());
                     if (boss) {
@@ -499,10 +507,18 @@ public class AceService {
                         }
                     }
                 });
-        userInfoDto.setEmail_comunicazioni(utente.getEmail());
-        userInfoDto.setUid(utente.getUsername());
+        userInfoDto.setEmail_comunicazioni(
+                utente
+                        .flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getEmail()))
+                        .orElse(null)
+        );
+        userInfoDto.setUid(
+                utente
+                        .flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getUsername()))
+                        .orElse(null)
+        );
 
-        final Optional<Integer> matricola = Optional.ofNullable(utente.getPersona())
+        final Optional<Integer> matricola = utente.flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getPersona()))
                 .flatMap(simplePersonaWebDto -> Optional.ofNullable(simplePersonaWebDto.getMatricola()));
         if (matricola.isPresent()) {
             final DipendenteDto dipendente = ace.getDipendente(matricola.get());
