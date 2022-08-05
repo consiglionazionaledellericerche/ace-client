@@ -5,11 +5,11 @@ import com.google.gson.GsonBuilder;
 import feign.Feign;
 import feign.FeignException;
 import feign.RequestInterceptor;
+import feign.Retryer;
+import feign.codec.ErrorDecoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import it.cnr.si.repository.anagrafica.Ace;
-import it.cnr.si.repository.anagrafica.AuthenticationOnlyErrorDecoder;
-import it.cnr.si.repository.anagrafica.ReauthenticateRetryer;
 import it.cnr.si.service.dto.anagrafica.UserInfoDto;
 import it.cnr.si.service.dto.anagrafica.base.NodeDto;
 import it.cnr.si.service.dto.anagrafica.base.PageDto;
@@ -24,6 +24,7 @@ import lombok.val;
 import net.dongliu.gson.GsonJava8TypeAdapterFactory;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Service;
@@ -47,9 +48,11 @@ public class AceService {
     @Autowired
     private RequestInterceptor tokenRequestInterceptor;
     @Autowired
-    private AuthenticationOnlyErrorDecoder authenticationOnlyErrorDecoder;
+    @Qualifier("authenticationOnlyErrorDecoder")
+    private ErrorDecoder authenticationOnlyErrorDecoder;
     @Autowired
-    private ReauthenticateRetryer reauthenticateRetryer;
+    @Qualifier("reauthenticateRetryer")
+    private Retryer reauthenticateRetryer;
 
     private Ace ace;
 
@@ -183,7 +186,7 @@ public class AceService {
             params.values().removeIf(Objects::isNull);
 
             return ace.utentiInRuoloEo(params);
-        } catch (FeignException e){
+        } catch (FeignException e) {
             throw new RuntimeException(String.format("Error call services: responseCode: %s message %s.", e.status(), e.getMessage()), e);
         }
     }
@@ -503,7 +506,7 @@ public class AceService {
                                             .map(BossDto::getUtente)
                                             .orElse(null)
                             );
-                        } catch (FeignException.NotFound|FeignException.NotAcceptable _ex) {
+                        } catch (FeignException.NotFound | FeignException.NotAcceptable _ex) {
                         }
                     }
                 });

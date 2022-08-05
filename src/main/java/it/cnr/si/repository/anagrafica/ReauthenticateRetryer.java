@@ -1,8 +1,11 @@
 package it.cnr.si.repository.anagrafica;
 
+import feign.RequestInterceptor;
 import feign.RetryableException;
 import feign.Retryer;
 import it.cnr.si.service.AceURLCondition;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
 
@@ -10,17 +13,14 @@ import org.springframework.stereotype.Component;
 @Conditional(AceURLCondition.class)
 public class ReauthenticateRetryer extends Retryer.Default {
 
-    private final TokenRequestInterceptor tokenRequestInterceptor;
-
-    public ReauthenticateRetryer(TokenRequestInterceptor tokenRequestInterceptor) {
-        super();
-        this.tokenRequestInterceptor = tokenRequestInterceptor;
-    }
+    @Autowired @Qualifier("tokenRequestInterceptor")
+    private RequestInterceptor tokenRequestInterceptor;
 
     @Override
     public void continueOrPropagate(RetryableException e) {
-        if (e instanceof RetryableAuthenticationException)
-            tokenRequestInterceptor.login();
+        if (e instanceof RetryableAuthenticationException){
+            ((TokenRequestInterceptor)tokenRequestInterceptor).login();
+        }
         super.continueOrPropagate(e);
     }
 
@@ -28,6 +28,8 @@ public class ReauthenticateRetryer extends Retryer.Default {
     // ho bisogno di passarmi l'interceptor ai cloni manualmente
     @Override
     public Retryer clone() {
-        return new ReauthenticateRetryer(tokenRequestInterceptor);
+        final ReauthenticateRetryer reauthenticateRetryer = new ReauthenticateRetryer();
+        reauthenticateRetryer.tokenRequestInterceptor = this.tokenRequestInterceptor;
+        return reauthenticateRetryer;
     }
 }
