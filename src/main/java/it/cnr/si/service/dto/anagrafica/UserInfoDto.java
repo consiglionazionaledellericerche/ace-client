@@ -42,6 +42,8 @@ public class UserInfoDto implements Serializable {
     private String uid;
     private String data_cessazione;
     private String scadenza_account;
+
+    private Boolean dipendente;
     private SimpleUtenteWebDto boss;
 
     public String getNome() {
@@ -330,6 +332,14 @@ public class UserInfoDto implements Serializable {
 
     public void setScadenza_account(String scadenza_account) {
         this.scadenza_account = scadenza_account;
+    }
+
+    public Boolean getDipendente() {
+        return dipendente;
+    }
+
+    public void setDipendente(Boolean dipendente) {
+        this.dipendente = dipendente;
     }
 
     public SimpleUtenteWebDto getBoss() {

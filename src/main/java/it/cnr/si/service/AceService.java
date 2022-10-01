@@ -476,10 +476,12 @@ public class AceService {
 
     public UserInfoDto getUserInfoDto(String username, boolean boss) {
         UserInfoDto userInfoDto = new UserInfoDto();
+        userInfoDto.setDipendente(Boolean.FALSE);
         final Optional<SimpleUtenteWebDto> utente = Optional.ofNullable(ace.getUtenteByUsernameV2(username));
         utente.flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getPersona()))
                 .ifPresent(persona -> {
                     final PersonaWebDto personaById = ace.personaById(persona.getId());
+                    userInfoDto.setDipendente(personaById.getDipendente());
                     userInfoDto.setNome(personaById.getNome());
                     userInfoDto.setCognome(personaById.getCognome());
                     userInfoDto.setCodice_fiscale(personaById.getCodiceFiscale());
@@ -509,6 +511,24 @@ public class AceService {
                         } catch (FeignException.NotFound | FeignException.NotAcceptable _ex) {
                         }
                     }
+                    final Optional<Integer> matricola = Optional.ofNullable(personaById.getMatricola());
+                    if (matricola.isPresent() && personaById.getDipendente()) {
+                        final DipendenteDto dipendente = ace.getDipendente(matricola.get());
+                        userInfoDto.setSesso(dipendente.getDipSesso());
+                        userInfoDto.setData_nascita(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataNas().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
+                        userInfoDto.setComune_nascita(dipendente.getDipComNas());
+                        userInfoDto.setProvincia_nascita(dipendente.getDipProvNas());
+                        userInfoDto.setNazione_nascita(dipendente.getDipNazNas());
+                        userInfoDto.setFl_cittadino_italiano(dipendente.getDipCittAtt().equalsIgnoreCase("I"));
+                        userInfoDto.setIndirizzo_residenza(dipendente.getDipIndRes());
+                        userInfoDto.setCap_residenza(dipendente.getDipCapRes());
+                        userInfoDto.setComune_residenza(dipendente.getDipComRes());
+                        userInfoDto.setProvincia_residenza(dipendente.getDipProvRes());
+                        userInfoDto.setTelefono_comunicazioni(dipendente.getDipTelRec());
+                        if (Optional.ofNullable(dipendente.getDipDataCess()).isPresent()) {
+                            userInfoDto.setData_cessazione(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataCess().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
+                        }
+                    }
                 });
         userInfoDto.setEmail_comunicazioni(
                 utente
@@ -520,26 +540,6 @@ public class AceService {
                         .flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getUsername()))
                         .orElse(null)
         );
-
-        final Optional<Integer> matricola = utente.flatMap(simpleUtenteWebDto -> Optional.ofNullable(simpleUtenteWebDto.getPersona()))
-                .flatMap(simplePersonaWebDto -> Optional.ofNullable(simplePersonaWebDto.getMatricola()));
-        if (matricola.isPresent()) {
-            final DipendenteDto dipendente = ace.getDipendente(matricola.get());
-            userInfoDto.setSesso(dipendente.getDipSesso());
-            userInfoDto.setData_nascita(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataNas().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
-            userInfoDto.setComune_nascita(dipendente.getDipComNas());
-            userInfoDto.setProvincia_nascita(dipendente.getDipProvNas());
-            userInfoDto.setNazione_nascita(dipendente.getDipNazNas());
-            userInfoDto.setFl_cittadino_italiano(dipendente.getDipCittAtt().equalsIgnoreCase("I"));
-            userInfoDto.setIndirizzo_residenza(dipendente.getDipIndRes());
-            userInfoDto.setCap_residenza(dipendente.getDipCapRes());
-            userInfoDto.setComune_residenza(dipendente.getDipComRes());
-            userInfoDto.setProvincia_residenza(dipendente.getDipProvRes());
-            userInfoDto.setTelefono_comunicazioni(dipendente.getDipTelRec());
-            if (Optional.ofNullable(dipendente.getDipDataCess()).isPresent()) {
-                userInfoDto.setData_cessazione(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(dipendente.getDipDataCess().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()));
-            }
-        }
         return userInfoDto;
     }
 }
