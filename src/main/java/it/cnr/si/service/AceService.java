@@ -474,7 +474,11 @@ public class AceService {
         return getUserInfoDto(username, true);
     }
 
+
     public UserInfoDto getUserInfoDto(String username, boolean boss) {
+        return getUserInfoDto(username, boss, false);
+    }
+    public UserInfoDto getUserInfoDto(String username, boolean boss, boolean checkLastSede) {
         UserInfoDto userInfoDto = new UserInfoDto();
         userInfoDto.setDipendente(Boolean.FALSE);
         final Optional<SimpleUtenteWebDto> utente = Optional.ofNullable(ace.getUtenteByUsernameV2(username));
@@ -486,7 +490,10 @@ public class AceService {
                     userInfoDto.setCognome(personaById.getCognome());
                     userInfoDto.setCodice_fiscale(personaById.getCodiceFiscale());
                     userInfoDto.setProfilo(personaById.getLivelloProfilo());
-                    final Optional<EntitaOrganizzativaWebDto> sede = Optional.ofNullable(personaById.getSede());
+                    Optional<EntitaOrganizzativaWebDto> sede = Optional.ofNullable(personaById.getSede());
+                    if (!sede.isPresent() && checkLastSede) {
+                        sede = Optional.ofNullable(personaById.getLastSede());
+                    }
                     if (sede.isPresent()) {
                         userInfoDto.setStruttura_appartenenza(sede.get().getDenominazione());
                         userInfoDto.setCodice_sede(sede.get().getIdnsip());
