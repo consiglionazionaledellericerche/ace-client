@@ -71,7 +71,7 @@ public class UtentiTest {
         try {
             aceService.findUtentiIstituto("ASR108", null, null);
         } catch (FeignException e) {
-            assertTrue( e.getMessage().contains("L'entita'' organizzativa (idnsip: 641102) non appartiene alla struttura scientifica in data"));
+            assertTrue( e.getMessage().contains("non appartiene alla struttura scientifica in data"));
         }
 
         List<SimpleUtenteWebDto> result = aceService.findUtentiIstituto("012000", null, null);

@@ -1,6 +1,7 @@
 package it.cnr.si.service;
 
 import it.cnr.si.AceClientConfiguration;
+import it.cnr.si.service.dto.anagrafica.letture.PersonaWebDto;
 import it.cnr.si.service.dto.anagrafica.scritture.BossDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleRuoloWebDto;
 import it.cnr.si.service.dto.anagrafica.simpleweb.SimpleUtenteWebDto;
@@ -68,5 +69,11 @@ public class RuoloPersonaTest {
         log.info("Ruoli di marco.spasiano: {}", result);
 
         Assert.notEmpty(result, "Lista Vuota");
+    }
+    
+    @Test
+    public void testFindPersoneInSiglaRuoloInEO() {
+        List<PersonaWebDto> result = aceService.findPersoneInSiglaRuoloInEO(34534, "direttore");
+        log.info("la chiamata per recuperare le persone di una eo che hanno un certo ruolo non e' fallita");
     }
 }

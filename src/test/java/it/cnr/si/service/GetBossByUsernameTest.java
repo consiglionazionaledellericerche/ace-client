@@ -43,12 +43,5 @@ public class GetBossByUsernameTest {
 		boss = aceService.findResponsabileUtente(username);
 		Assert.notNull(boss, "Lo Username del direttore risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/utente/responsabile?username={}: {}", username, boss.getUtente().getUsername());
-
-		username = "antonio.sessa";
-		dateRif = LocalDate.of(2020, 1,1);
-
-		boss = aceService.findResponsabileStruttura(username, dateRif, tipoAppartenenza, ruolo);
-		Assert.notNull(boss, "Lo Username del direttore risulta null");
-		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 	}
 }

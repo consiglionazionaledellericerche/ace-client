@@ -95,6 +95,9 @@ public interface Ace {
     @RequestLine("GET /ace/v1/ruolopersona/search")
     List<BossDto> ruoloPersonaFind(@QueryMap Map<String, ?> query);
 
+    @RequestLine("GET /ace/v1/ruolopersona/persone")
+    List<PersonaWebDto> findPersoneInSiglaRuoloInEO(@QueryMap Map<String, ?> query);
+    
     @RequestLine("GET /ace/v2/ruolo/{sigla}")
     SimpleRuoloWebDto ruoloBySigla(@Param("sigla") String sigla);
 

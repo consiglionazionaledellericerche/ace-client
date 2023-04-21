@@ -201,6 +201,15 @@ public class AceService {
         return ace.ruoloPersonaFind(params);
     }
 
+    public List<PersonaWebDto> findPersoneInSiglaRuoloInEO(Integer idEo, String siglaRuolo) {
+        Map<String, Object> params = new HashMap<>();
+
+        params.put("idEntitaorganizzativa", idEo);
+        params.put("siglaRuolo", siglaRuolo);
+        
+        return ace.findPersoneInSiglaRuoloInEO(params);
+    }
+    
     public ArrayList<BossDto> ruoliUtenteAttivi(String username) {
         return ace.ruoliUtenteAttivi(username);
     }
