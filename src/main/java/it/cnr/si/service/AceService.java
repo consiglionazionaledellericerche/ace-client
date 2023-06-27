@@ -171,6 +171,9 @@ public class AceService {
     public List<SsoModelWebDto> ruoliSsoAttivi(String username, String siglaContesto) {
         return ace.ruoliSsoAttivi(username, siglaContesto);
     }
+    public List<SsoModelWebDto> ruoliSsoAttivi(String username, String siglaContesto, Boolean dettaglioEntita) {
+        return ace.ruoliSsoAttivi(username, siglaContesto, dettaglioEntita);
+    }
 
     public List<SimpleUtenteWebDto> getUtentiInRuoloEo(String siglaRuolo, int idEo) throws RuntimeException {
         return this.getUtentiInRuoloEo(siglaRuolo, idEo, LocalDate.now());
