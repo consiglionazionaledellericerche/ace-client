@@ -71,7 +71,7 @@ public class TokenRequestInterceptor implements RequestInterceptor {
                         .flatMap(headerClaimsJwt -> Optional.ofNullable(headerClaimsJwt.getBody()))
                         .flatMap(claims -> Optional.ofNullable(claims.getExpiration()))
                         .map(date -> isExpiringOrExpired(date))
-                        .orElse(Boolean.FALSE);
+                        .orElse(Boolean.TRUE);
     }
 
     private boolean isExpiringOrExpired(Date bestBefore) {
