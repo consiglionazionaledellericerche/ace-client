@@ -41,7 +41,7 @@ public class UserInfoTest {
         try {
             userInfoDto = aceService.getUserInfoDto(username);
         } catch (FeignException e) {
-            assertTrue(e.getMessage().contains("[404 Not Found] during [GET]"));
+            assertTrue(e.getMessage().contains("[404] during [GET]"));
         }
         Assert.isNull(userInfoDto, "Lo user " + username + " esiste.");
     }

@@ -1,5 +1,5 @@
 ace:
-  url: "http://api.ace.cnr.it/api"
+  url: "http://zuul-server.test.si.cnr.it/api"
   username: app.ace
   password:
 

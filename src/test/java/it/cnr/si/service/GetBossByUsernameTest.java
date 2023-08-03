@@ -26,7 +26,7 @@ public class GetBossByUsernameTest {
 
 	@Test
 	public void getbossDirettoreByUsernameTest() {
-		String username = "roberta.angelini";
+		String username = "maurizio.capuana";
 		TipoAppartenenza tipoAppartenenza = TipoAppartenenza.SEDE;
 		LocalDate dateRif = LocalDate.of(2020, 1, 1);
 		String ruolo = "responsabile-struttura";
@@ -37,11 +37,11 @@ public class GetBossByUsernameTest {
 		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 
 		boss = aceService.findResponsabileStruttura(username, dateRif, tipoAppartenenza, ruolo);
-		Assert.notNull(boss, "Lo Username del direttore risulta null");
+		Assert.notNull(boss.getUtente(), "Lo Username del direttore risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/struttura/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 
 		boss = aceService.findResponsabileUtente(username);
-		Assert.notNull(boss, "Lo Username del direttore risulta null");
+		Assert.notNull(boss.getUtente(), "Lo Username del direttore risulta null");
 		log.info("Effettuata la GET /ace/v1/boss/utente/responsabile?username={}: {}", username, boss.getUtente().getUsername());
 	}
 }

@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.util.Date;
+import java.util.Optional;
 
 @Component
 @Conditional(AceURLCondition.class)
@@ -66,7 +67,11 @@ public class TokenRequestInterceptor implements RequestInterceptor {
         int i = jwtToken.lastIndexOf('.');
         String withoutSignature = jwtToken.substring(0, i+1);
         Jwt<Header,Claims> untrusted = Jwts.parser().parseClaimsJwt(withoutSignature);
-        return isExpiringOrExpired(untrusted.getBody().getExpiration());
+        return Optional.ofNullable(untrusted)
+                        .flatMap(headerClaimsJwt -> Optional.ofNullable(headerClaimsJwt.getBody()))
+                        .flatMap(claims -> Optional.ofNullable(claims.getExpiration()))
+                        .map(date -> isExpiringOrExpired(date))
+                        .orElse(Boolean.FALSE);
     }
 
     private boolean isExpiringOrExpired(Date bestBefore) {
