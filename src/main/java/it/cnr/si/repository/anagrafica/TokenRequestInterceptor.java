@@ -2,10 +2,7 @@ package it.cnr.si.repository.anagrafica;
 
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Header;
-import io.jsonwebtoken.Jwt;
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
 import it.cnr.si.service.AceURLCondition;
 import it.cnr.si.service.AuthService;
 import it.cnr.si.service.dto.anagrafica.AceJwt;
@@ -64,14 +61,20 @@ public class TokenRequestInterceptor implements RequestInterceptor {
     }
 
     private boolean isExpiringOrExpired(String jwtToken) {
-        int i = jwtToken.lastIndexOf('.');
-        String withoutSignature = jwtToken.substring(0, i+1);
-        Jwt<Header,Claims> untrusted = Jwts.parser().parseClaimsJwt(withoutSignature);
-        return Optional.ofNullable(untrusted)
-                        .flatMap(headerClaimsJwt -> Optional.ofNullable(headerClaimsJwt.getBody()))
-                        .flatMap(claims -> Optional.ofNullable(claims.getExpiration()))
-                        .map(date -> isExpiringOrExpired(date))
-                        .orElse(Boolean.TRUE);
+        try {
+            int i = jwtToken.lastIndexOf('.');
+            String withoutSignature = jwtToken.substring(0, i + 1);
+            Jwt<Header, Claims> untrusted = Jwts.parser().parseClaimsJwt(withoutSignature);
+            return Optional.ofNullable(untrusted)
+                    .flatMap(headerClaimsJwt -> Optional.ofNullable(headerClaimsJwt.getBody()))
+                    .flatMap(claims -> Optional.ofNullable(claims.getExpiration()))
+                    .map(date -> isExpiringOrExpired(date))
+                    .orElse(Boolean.TRUE);
+        } catch (ExpiredJwtException _ex) {
+            log.trace("JWT Token {} is expired", jwtToken);
+            return Boolean.TRUE;
+        }
+
     }
 
     private boolean isExpiringOrExpired(Date bestBefore) {
